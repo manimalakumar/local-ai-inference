@@ -118,24 +118,6 @@ The [validation table](tutorial/VALIDATION_STATUS.md) distinguishes published Li
 sessions, Replay, compatibility probes and cleanup evidence. See also
 [package metadata](CPU_NOTEBOOK_ENVIRONMENT.json) and [validation history](VALIDATION.md).
 
-## What these experiments tell us
-
-The dataset is synthetic and contains no patient data. We use clinical analytics as
-one concrete workload, not as evidence of performance across application domains.
-
-- Structured data execution, matching reference rows, and human-reviewed semantic correctness
-  are different outcomes. Human semantic review is still a follow-up.
-- Native VRAM sampling failed in the November 6–7 archive. The November 10–11
-  native sessions contain non-null readings and sample counts; these measure the
-  configured server's allocation, not isolated model-weight storage. Keep missing
-  readings as unavailable, not zero.
-- NIM/native comparisons need matching model, prompts, request contracts, backend
-  settings, and thinking behavior before attributing a difference to deployment.
-- We did not obtain a validated Nemotron AWQ checkpoint. Qwen's AWQ experiment does
-  not establish that the same path works for Nemotron.
-- Published November 10–11 records establish completed automated runs for 01–03.
-  They do not record an exact tested source SHA or independent post-cleanup GPU
-  checks. Notebook 04 displays the earlier Nemotron NIM measurements through Replay.
-  Read the [validation table](tutorial/VALIDATION_STATUS.md) for these boundaries.
+  
 
 
