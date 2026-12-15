@@ -94,9 +94,9 @@ us inspect timing; they do not turn four questions into a broad quality benchmar
 
 | What happened | Why it matters |
 |---|---|
-| With Qwen FP16 caching enabled, paired cold/warm median TTFT fell from **2.019 to 0.083 s**. Request completion time fell from **6.038 to 4.039 s**; direct reference matches stayed **10/20** in both phases. | Reusing input-prefix work can improve the first response much more than the complete request. |
-| Nemotron's retrieved-schema application result matches were **1/4**, versus **2/4** with full schema. | Sending fewer tokens can also remove information the model needs. |
-| The first Qwen NIM smoke returned all four responses but executed **0/4** application SQL queries. A schema-constrained rerun executed **3/4**. | A working endpoint and a working application are different milestones. |
+| With Qwen FP16 caching enabled, paired cold/warm median TTFT fell from 2.019 to 0.083 s. Request completion time fell from 6.038 to 4.039 s; direct reference matches stayed 10/20 in both phases. | Reusing input-prefix work can improve the first response much more than the complete request. |
+| Nemotron's retrieved-schema application result matches were 1/4, versus 2/4 with full schema. | Sending fewer tokens can also remove information the model needs. |
+| The first Qwen NIM smoke returned all four responses but executed 0/4 application SQL queries. A schema-constrained rerun executed 3/4. | A working endpoint and a working application are different milestones. |
 
 ## Running on your own GPU
 
