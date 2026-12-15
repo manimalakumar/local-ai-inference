@@ -82,9 +82,9 @@ profile, startup and cleanup settings.
 
 | Mode | What happens |
 |---|---|
-| **Live – default** | Configure the target environment and run cells in order to collect new measurements. |
-| **Plan** | Inspect the proposed configuration and launch commands without contacting an inference server. |
-| **Replay – explicit** | Read the preserved measurements and rebuild their tables without inference. |
+| Live – default | Configure the target environment and run cells in order to collect new measurements. |
+| Plan | Inspect the proposed configuration and launch commands without contacting an inference server. |
+| Replay – explicit | Read the preserved measurements and rebuild their tables without inference. |
 
 ## A few results worth investigating
 
