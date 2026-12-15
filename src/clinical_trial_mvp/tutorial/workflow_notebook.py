@@ -31,7 +31,7 @@ The workload is structured clinical-trial questions on synthetic data with no pe
 
 Configure your GPU environment below, then run the cells in order to collect new measurements. Each experiment saves its results separately. Completed outputs are visible when a live execution has been saved. For the previous Dell measurements, use the reference links at the end.
 
-Follow [SETUP.md](../SETUP.md) and [the execution guide](../tutorial/RUN_ALL.md) first. The target is **{label}**, `{model_id}`, on a **Linux NVIDIA GPU**. Model loading and server startup happen before request timing.''')
+Follow [docs/setup.md](../docs/setup.md) and [the execution guide](../tutorial/RUN_ALL.md) first. The target is **{label}**, `{model_id}`, on a **Linux NVIDIA GPU**. Model loading and server startup happen before request timing.''')
     md('configuration','''## 1. Imports and editable configuration
 
 `MODE` controls execution: **live** collects new inference; **plan** previews commands; **replay** explicitly reads archived results. It overrides an older local JSON mode. CPU validation supplies `LOCAL_AI_LAB_MODE=plan` or `replay` before executing these cells.

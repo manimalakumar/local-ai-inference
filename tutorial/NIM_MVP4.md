@@ -2,7 +2,7 @@
 
 Used by [03 — Qwen NIM](../notebooks/03_qwen_nim.ipynb) and
 [04 — Nemotron NIM](../notebooks/04_nemotron_nim.ipynb). Install prerequisites in
-[SETUP.md](../SETUP.md); choose modes/run/cleanup in [RUN_ALL.md](RUN_ALL.md).
+[docs/setup.md](../docs/setup.md); choose modes/run/cleanup in [RUN_ALL.md](RUN_ALL.md).
 This guide covers the NIM-specific deployment contract rather than repeating installation.
 
 ## What is being deployed?

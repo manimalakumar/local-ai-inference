@@ -22,25 +22,25 @@ matched **5/23** and **6/23** (both **5/23** reviewed) at **62.860 s** and **21.
 Retrieval reduced median prompt tokens by about 77%, but did not consistently improve
 correctness. These CPU GGUF measurements used precomputed retrieval caches, and were
 single engineering runs per configuration, not a held-out quality estimate.
-See [the original Q4 report](baseline/mvp1/experiment-tracker/MVP1_Q4_30_CASE_REPORT.md)
-and [embedding comparison](baseline/mvp1/experiment-tracker/EMBEDDING_MODEL_COMPARISON.md).
+See [the original Q4 report](mvp1/experiment-tracker/MVP1_Q4_30_CASE_REPORT.md)
+and [embedding comparison](mvp1/experiment-tracker/EMBEDDING_MODEL_COMPARISON.md).
 
 MVP2 demonstrated the same Nemotron Q4_K_M GGUF through native llama.cpp and Ollama on
 M4 Pro. Its small paired serving screen produced matching outputs for the paired prompts;
 it did not establish a general speed ranking or a new clinical quality score.
-See [the original milestone](baseline/mvp2/experiment-tracker/mvp2/serving/MILESTONE_REPORT.md).
+See [the original milestone](mvp2/experiment-tracker/mvp2/serving/MILESTONE_REPORT.md).
 
 MVP3's imported Dell notebook summaries retain vLLM/SGLang concurrency 1/2/4 results.
 They report 3/4 SQL executions and 2/4 reference matches in their displayed final tables.
 They lack complete raw Dell request records and launch/model/database fingerprints;
 they remain explicitly labeled notebook summaries with unverified pairing. Source notebook
 archives and the imported summary JSONs are preserved under `baseline/mvp3/`.
-See [the original results/portability report](baseline/mvp3/tutorial/RESULTS_PORTABILITY.md).
+See [the original results/portability report](mvp3/tutorial/RESULTS_PORTABILITY.md).
 
 The separate ExecuTorch case used SmolLM2-135M on M4 Pro CPU, with **0.199 s** native
 single-request inference, **0.076 s** model load and about **1018 MiB** sampled process
 RSS. It did not measure clinical SQL correctness or GPU VRAM. See
-[the retained reproduction record](tutorial/EXECUTORCH_MAC.md).
+[the retained reproduction record](../tutorial/EXECUTORCH_MAC.md).
 
 ## New MVP4 work
 

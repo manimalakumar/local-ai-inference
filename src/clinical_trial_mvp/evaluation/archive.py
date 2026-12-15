@@ -8,7 +8,7 @@ from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
 
-CODE_DIRECTORIES = ("src", "scripts", "tests", "sql")
+CODE_DIRECTORIES = ("src", "scripts", "tests", "sql", "requirements")
 CODE_FILES = (
     "pyproject.toml", "requirements.txt", "requirements-embed.txt", ".python-version", ".env.example",
     "README.md",

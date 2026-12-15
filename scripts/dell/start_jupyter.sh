@@ -9,7 +9,7 @@ TASK_NOTEBOOK="${1:-notebooks/01_qwen_optimization.ipynb}"
 cd -- "$TASK_REPO_ROOT"
 if [[ ! -x "$TASK_NOTEBOOK_PYTHON" ]]; then
     echo "Notebook Python missing: $TASK_NOTEBOOK_PYTHON" >&2
-    echo "Follow SETUP.md to install requirements-notebook.txt, or set NOTEBOOK_PYTHON to your existing Jupyter Python." >&2
+    echo "Follow docs/setup.md to install requirements/notebook.txt, or set NOTEBOOK_PYTHON to your existing Jupyter Python." >&2
     exit 1
 fi
 "$TASK_NOTEBOOK_PYTHON" - "$TASK_NOTEBOOK" "$TASK_JUPYTER_PORT" <<'PY'
@@ -21,7 +21,7 @@ if not Path(sys.argv[1]).is_file():
     raise SystemExit('Notebook missing: ' + sys.argv[1])
 for name in ('jupyterlab', 'ipykernel', 'langchain_core', 'duckdb', 'mcp'):
     if importlib.util.find_spec(name) is None:
-        raise SystemExit('Notebook environment missing ' + name + '; install requirements-notebook.txt using NOTEBOOK_PYTHON (see SETUP.md)')
+        raise SystemExit('Notebook environment missing ' + name + '; install requirements/notebook.txt using NOTEBOOK_PYTHON (see docs/setup.md)')
 port = int(sys.argv[2])
 if not 1 <= port <= 65535:
     raise SystemExit('JUPYTER_PORT must be between 1 and 65535')

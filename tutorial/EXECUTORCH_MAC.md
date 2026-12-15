@@ -32,7 +32,7 @@ edge environment was reused for this attempt; it was not modified. A fresh setup
 
 ```bash
 python3.11 -m venv .venv-edge
-.venv-edge/bin/python -m pip install -r requirements-edge.txt
+.venv-edge/bin/python -m pip install -r requirements/edge.txt
 .venv-edge/bin/python scripts/tutorial/run_qwen_edge.py --stage download
 .venv-edge/bin/python scripts/tutorial/run_qwen_edge.py --stage prepare
 .venv-edge/bin/python scripts/tutorial/run_qwen_edge.py --stage reference
@@ -69,7 +69,7 @@ preserves the specific error separately from the original failed record.
 
 The helper follows the [official Qwen3 example](https://github.com/pytorch/executorch/blob/v1.5.1/examples/models/qwen3/README.md)
 and [native runner registration](https://github.com/pytorch/executorch/blob/v1.5.1/examples/models/llama/runner/native.py).
-Package versions are pinned in [requirements-edge.txt](../requirements-edge.txt).
+Package versions are pinned in [requirements/edge.txt](../requirements/edge.txt).
 
 ## Earlier SmolLM2 work remains historical
 

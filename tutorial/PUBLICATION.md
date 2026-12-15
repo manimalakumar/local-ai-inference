@@ -12,12 +12,12 @@ historical evidence. Deferral does not mark either follow-up as completed or upg
 | Native VRAM telemetry | Historical samples unavailable; UUID fix has CPU regression coverage | Deferred with GPU automation validation |
 | SQL semantic review | Four-question, 61-distinct-output packet and validated review-entry/coverage tool; no human judgments entered | Deferred by owner |
 | Broader application-quality claims | Four distinct questions; full set contains 23 reference cases | Outside current claims |
-| CPU dependency pins | Isolated Python 3.11.15 CPU notebook environment and exact constraints | Local validation recorded in VALIDATION.md |
+| CPU dependency pins | Isolated Python 3.11.15 CPU notebook environment and exact constraints | Local validation recorded in docs/validation.md |
 | CPU CI | Hosted Linux workflow passed for source commit `56feab1`; suite, schema/links, Replay/Plan and generated artifacts | [Passed run](https://github.com/manimalakumar/local-ai-inference/actions/runs/42666644695) |
-| Clean clone replay | Fresh remote clone of `56feab1`, new pinned CPU environment; six chapters Replay/Plan and 204 tests pass | Passed on macOS arm64; commands in [VALIDATION.md](../VALIDATION.md) |
+| Clean clone replay | Fresh remote clone of `56feab1`, new pinned CPU environment; six chapters Replay/Plan and 204 tests pass | Passed on macOS arm64; commands in [docs/validation.md](../docs/validation.md) |
 | Clean source ZIP | Source-only review export inspected; environments, Git internals, local configs and weights excluded | Source candidate prepared; original working-directory ZIP must not be published |
 
-Keep the existing [third-party notes](../THIRD_PARTY.md). No model weights are included.
+Keep the existing [third-party notes](../docs/third-party.md). No model weights are included.
 License selection is deferred; current work focuses on publication polish and validation.
 
 No new runtime is needed. Current work focuses on a clear tutorial, visible mechanisms,

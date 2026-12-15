@@ -1,7 +1,7 @@
 # Cache and quantization methodology
 
 This guide holds the unique experimental methods behind chapter 01. Installation belongs in
-[SETUP.md](../SETUP.md), configuration/execution in [RUN_ALL.md](RUN_ALL.md), and observations in
+[docs/setup.md](../docs/setup.md), configuration/execution in [RUN_ALL.md](RUN_ALL.md), and observations in
 [RESULTS.md](RESULTS.md). It deliberately avoids another command-by-command launch transcript.
 
 ## Match the intervention to inference work

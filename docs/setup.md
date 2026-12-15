@@ -1,9 +1,9 @@
 # Install prerequisites
 
 One shared installation guide for the existing `local-ai-inference` repository. Read
-[00 — local serving](notebooks/00_local_serving.ipynb) for the foundation or jump directly to
-[01 — Qwen optimization](notebooks/01_qwen_optimization.ipynb). Configuration, modes,
-profile selection, execution and cleanup belong in [RUN_ALL.md](tutorial/RUN_ALL.md).
+[00 — local serving](../notebooks/00_local_serving.ipynb) for the foundation or jump directly to
+[01 — Qwen optimization](../notebooks/01_qwen_optimization.ipynb). Configuration, modes,
+profile selection, execution and cleanup belong in [RUN_ALL.md](../tutorial/RUN_ALL.md).
 
 ## CPU notebook environment — all replay and plan chapters
 
@@ -11,7 +11,7 @@ From the repository root:
 
 ```bash
 python3.11 -m venv .venv
-.venv/bin/python -m pip install -r requirements-notebook.txt -c constraints/cpu-notebook-py311.txt
+.venv/bin/python -m pip install -r requirements/notebook.txt -c constraints/cpu-notebook-py311.txt
 .venv/bin/python -m pytest -q
 ```
 
@@ -25,8 +25,8 @@ For fresh inference, configure the appropriate runtime below, then run
 `unset LOCAL_AI_LAB_MODE` before launching Jupyter. Live remains the notebook default.
 The exact CPU pins were tested on macOS arm64, Python 3.11.15. See
 [current CI](https://github.com/manimalakumar/local-ai-inference/actions) and the
-[validation table](tutorial/VALIDATION_STATUS.md) for the exact scope. This environment includes Jupyter, replay, plotting and test tools.
-It installs no vLLM, GPU Torch or model weights. See `CPU_NOTEBOOK_ENVIRONMENT.json`.
+[validation table](../tutorial/VALIDATION_STATUS.md) for the exact scope. This environment includes Jupyter, replay, plotting and test tools.
+It installs no vLLM, GPU Torch or model weights. See `experiment-tracker/environments/CPU_NOTEBOOK_ENVIRONMENT.json`.
 
 ## Notebook 00: Replay or run from scratch
 
@@ -133,7 +133,7 @@ Live mode's embedding demonstration needs Sentence Transformers in the notebook
 kernel and a local copy of the embedding model. From the repository root:
 
 ```bash
-.venv/bin/python -m pip install -r requirements-embedding.txt
+.venv/bin/python -m pip install -r requirements/embedding.txt
 .venv/bin/python -c "from huggingface_hub import snapshot_download; snapshot_download(repo_id='nvidia/Nemotron-3-Embed-1B-BF16', revision='c0c9fea93ea424587517f2c59e20db9f1d6bf615', local_dir='models/Nemotron-3-Embed-1B-BF16')"
 ```
 
@@ -148,7 +148,7 @@ shows fresh retrieval separately and does not overwrite the cache.
 
 Use the same GGUF file in Ollama and add its running endpoint to `servers` and
 `local_servers`. Match context, generation limits and hardware settings when
-comparing runtimes. The [local-serving experiment report](baseline/mvp2/experiment-tracker/mvp2/serving/MILESTONE_REPORT.md)
+comparing runtimes. The [local-serving experiment report](../baseline/mvp2/experiment-tracker/mvp2/serving/MILESTONE_REPORT.md)
 contains the original model/import and serving settings.
 
 Each endpoint needs its own launch metadata: `runtime`, `model`, `engine_version`,
@@ -172,8 +172,8 @@ Replay needs no model or server.
 **Completed live session:** on 10 November 2026, notebook 00 ran on a Mac CPU
 using the pinned Nemotron Q4_K_M GGUF and an existing native **llama.cpp b11887**
 server. Full/retrieved schema experiments, local serving and a checked structured
-answer completed. See the [execution evidence and limitations](tutorial/VALIDATION_STATUS.md)
-and [actual server provenance](experiment-tracker/tutorial/foundation/live-nb00-20261110T051644_860809Z/server.json).
+answer completed. See the [execution evidence and limitations](../tutorial/VALIDATION_STATUS.md)
+and [actual server provenance](../experiment-tracker/tutorial/foundation/live-nb00-20261110T051644_860809Z/server.json).
 
 **Still to validate from a fresh clone:** the complete installation, model
 download, configuration, server launch and Run All sequence documented above,
@@ -196,7 +196,7 @@ Its SHA-256 matches the recorded Dell baseline:
 f1a7100697b0980b56359632fde49d042fb147260da03931a53a3cbfa7f6830e
 ```
 
-[Data/schema/evaluation fingerprints](tutorial/serving_foundation.json) cover the database,
+[Data/schema/evaluation fingerprints](../tutorial/serving_foundation.json) cover the database,
 CSVs, schema, reference cases and frozen retrieval cache. Chapter 00 checks the database and
 opens it read-only. No database rebuild is part of installation or replay.
 
@@ -264,8 +264,8 @@ docker pull nvcr.io/nim/nvidia/vllm-model-free-nim:2.1.5
 
 No second Docker installation/image is needed for the second model. The live workflow pins
 the local image digest; profile discovery and per-model settings are explained in the
-[shared NIM technical guide](tutorial/NIM_MVP4.md). For gated/private images follow
+[shared NIM technical guide](../tutorial/NIM_MVP4.md). For gated/private images follow
 [NVIDIA's registry authentication instructions](https://docs.nvidia.com/nim/large-language-models/latest/get-started/installation.html).
 Credentials belong in environment variables, never notebooks, configs or Git.
 
-Once prerequisites are installed, continue to [configure and run](tutorial/RUN_ALL.md).
+Once prerequisites are installed, continue to [configure and run](../tutorial/RUN_ALL.md).

@@ -119,4 +119,4 @@ def test_all_learner_chapters_show_the_shared_workflow_and_current_location():
         row = next(row for row in CHAPTERS if row[1] == filename)
         assert f'**You are here → {row[2]}.**' in source
         assert document['cells'][0]['cell_type'] == 'markdown'
-        assert '../SETUP.md' in source
+        assert '../docs/setup.md' in source

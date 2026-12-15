@@ -2,7 +2,7 @@
 
 Notebooks 00–06 default to **Live**. Read the notebook without executing to inspect
 saved outputs where available. To collect new measurements, configure the relevant
-runtime, then execute cells in order. Installation instructions live in [SETUP.md](../SETUP.md).
+runtime, then execute cells in order. Installation instructions live in [docs/setup.md](../docs/setup.md).
 
 For Dell launch commands and standalone vLLM/SGLang checks, use [DELL_START.md](DELL_START.md).
 

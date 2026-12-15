@@ -48,7 +48,7 @@ class EdgeStudy:
         try:
             versions=json.loads(subprocess.check_output([str(self.python),'-c',
                 "import json,importlib.metadata as m; print(json.dumps({p:m.version(p) for p in ['executorch','torch','transformers','omegaconf']}))"],text=True,timeout=60))
-        except (OSError,subprocess.SubprocessError) as exc:raise ValueError('Install requirements-edge.txt in edge_python first; no automatic installation') from exc
+        except (OSError,subprocess.SubprocessError) as exc:raise ValueError('Install requirements/edge.txt in edge_python first; no automatic installation') from exc
         if self.model=='qwen':
             if self.config['reuse_export'] and not (self.folder/'artifact-lineage.json').is_file():
                 raise ValueError('reuse_export=true needs artifact-lineage.json; restore the validated export or set reuse_export=false to build it')

@@ -90,7 +90,7 @@ results = {}
 ''')
     md('''## 3. Environment and model preflight
 
-Use `SETUP.md` for the CPU notebook and separate Linux GPU engine environment. The model
+Use `docs/setup.md` for the CPU notebook and separate Linux GPU engine environment. The model
 card requires **vLLM >= 0.15.1**. Pin the actual installed vLLM/Torch/CUDA combination and
 record the GPU SKU, VRAM and UUID; model support alone does not prove compatibility with
 your GPU. Use a complete local snapshot, including reviewed custom model/tokenizer code.

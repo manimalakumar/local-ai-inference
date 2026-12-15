@@ -22,7 +22,7 @@ bash scripts/dell/start_jupyter.sh
 Open the printed local URL containing the token. Choose kernel
 **Clinical Trial MVP4 (notebook)**, confirm `MODE="live"`, and choose **Run All**.
 The script runs Jupyter on `127.0.0.1:8888` with no automatic browser launch.
-Keep its terminal open. The notebook Python needs `requirements-notebook.txt`;
+Keep its terminal open. The notebook Python needs `requirements/notebook.txt`;
 it does not need Torch/vLLM. The inference Python is separately configured as
 `/home/setup/.venv-vllm/bin/python` by default. No environment symlink is created.
 

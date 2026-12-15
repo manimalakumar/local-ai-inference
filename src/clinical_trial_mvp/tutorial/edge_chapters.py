@@ -14,13 +14,13 @@ The serving chapters used an HTTP API. Here we package the same **Qwen3-4B** bas
 
 We test one direct clinical SQL question with a short schema. This is a portability smoke, separate from the full planning/repair workload and GPU serving benchmarks.
 
-Configure the edge environment below, then run the cells in order. Reuse a validated export explicitly or perform conversion and export. **Generation always runs afresh in Live mode.** Install the [notebook environment](../SETUP.md). See [the edge setup guide](../tutorial/EXECUTORCH_MAC.md).''' if qwen else '''# Nemotron: check the CPU export path before loading weights
+Configure the edge environment below, then run the cells in order. Reuse a validated export explicitly or perform conversion and export. **Generation always runs afresh in Live mode.** Install the [notebook environment](../docs/setup.md). See [the edge setup guide](../tutorial/EXECUTORCH_MAC.md).''' if qwen else '''# Nemotron: check the CPU export path before loading weights
 
 Can the same **Nemotron 3 Nano 4B** hybrid checkpoint used in the serving chapters use the Qwen CPU deployment path? First test whether the installed ExecuTorch export recipe accepts its architecture.
 
 Nemotron-H includes Mamba recurrent state alongside attention. Qwen's adapter does not supply that state mapping. The following cells execute a **fresh configuration-only probe** of the installed exporter. Unsupported configuration is a valid finding; this chapter does not run native inference or report generation timings.
 
-Install the [notebook environment](../SETUP.md). Follow [the edge setup guide](../tutorial/EXECUTORCH_MAC.md), configure your edge Python, then run the cells in order. Downloads are opt-in; this check needs only the pinned `config.json`, not model weights.''')
+Install the [notebook environment](../docs/setup.md). Follow [the edge setup guide](../tutorial/EXECUTORCH_MAC.md), configure your edge Python, then run the cells in order. Downloads are opt-in; this check needs only the pinned `config.json`, not model weights.''')
     md('edge-config','''## 1. Imports and editable configuration
 
 `MODE="live"` performs the stages below. Choose **plan** to inspect without edge execution or **replay** to read the explicitly selected prior record. The notebook mode overrides an old local JSON mode. No stage installs packages or downloads weights implicitly.''')

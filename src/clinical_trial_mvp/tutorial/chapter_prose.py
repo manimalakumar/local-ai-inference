@@ -28,7 +28,7 @@ and Nemotron 3 Nano 4B**, the two models used throughout to **compare how schema
 | **Replay** | Inspect the database and display the supplied experiment results | The notebook environment; no model download or inference server |
 | **Live: run from scratch (default)** | Send the selected questions to your running model, execute its SQL, and save a new quality/timing baseline | Model weights, a compatible runtime and hardware, and the local configuration |
 
-For the default Live mode, follow the [from-scratch setup in SETUP.md](../SETUP.md#notebook-00-replay-or-run-from-scratch), start the local server and choose **Run All**.
+For the default Live mode, follow the [from-scratch setup in docs/setup.md](../docs/setup.md#notebook-00-replay-or-run-from-scratch), start the local server and choose **Run All**.
 To explore the supplied results without a server, select **Replay** using the same setup guide.
 
 In this notebook, **we compare full and retrieved schema context**, examine **local serving with llama.cpp and Ollama**, and **evaluate the generated SQL**. Together, these experiments **establish a baseline for response time and SQL answer quality**.
@@ -104,7 +104,7 @@ similarity, selects up to 12 facts, then adds required columns and join paths.
 Read the selected facts and schema to see what the generation model could receive.
 
 In **Live**, this is fresh embedding inference. Follow the
-[embedding setup](../SETUP.md#notebook-00-embedding-model) first.
+[embedding setup](../docs/setup.md#notebook-00-embedding-model) first.
 In **Replay**, this cell is skipped. The measured comparisons continue to use
 the fixed retrieval selection displayed above so their inputs remain consistent;
 this demonstration does not replace that selection or enter the latency table.
@@ -117,7 +117,7 @@ The cell below shows the **OpenAI-compatible request**, executes
 It uses **Nemotron 3 Nano 4B Q4_K_M through llama.cpp** with the default local setup.
 The endpoint and served model name come from your local configuration.
 
-Run the [local-server setup](../SETUP.md#notebook-00-replay-or-run-from-scratch)
+Run the [local-server setup](../docs/setup.md#notebook-00-replay-or-run-from-scratch)
 first. **Live** executes this request; **Replay** skips it. This introductory
 request is separate from the measured comparisons below. The application then
 uses the plan in a second model call to generate SQL.
@@ -222,7 +222,7 @@ The workload is structured clinical-trial questions on synthetic data with no pe
 
 Configure your GPU environment below, then run the cells in order to collect new measurements. Each experiment saves its results separately. Completed outputs are visible when a live execution has been saved. For the previous Dell measurements, use the reference links at the end.
 
-Follow [SETUP.md](../SETUP.md) and [the execution guide](../tutorial/RUN_ALL.md) first. The target is **Qwen3-4B**, `Qwen/Qwen3-4B`, on a **Linux NVIDIA GPU**. Model loading and server startup happen before request timing.
+Follow [docs/setup.md](../docs/setup.md) and [the execution guide](../tutorial/RUN_ALL.md) first. The target is **Qwen3-4B**, `Qwen/Qwen3-4B`, on a **Linux NVIDIA GPU**. Model loading and server startup happen before request timing.
 ''',
         'configuration': r'''## 1. Imports and editable configuration
 
@@ -304,7 +304,7 @@ The workload is structured clinical-trial questions on synthetic data with no pe
 
 Configure your GPU environment below, then run the cells in order to collect new measurements. Each experiment saves its results separately. Completed outputs are visible when a live execution has been saved. For the previous Dell measurements, use the reference links at the end.
 
-Follow [SETUP.md](../SETUP.md) and [the execution guide](../tutorial/RUN_ALL.md) first. The target is **Nemotron 3 Nano 4B**, `nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16`, on a **Linux NVIDIA GPU**. Model loading and server startup happen before request timing.
+Follow [docs/setup.md](../docs/setup.md) and [the execution guide](../tutorial/RUN_ALL.md) first. The target is **Nemotron 3 Nano 4B**, `nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16`, on a **Linux NVIDIA GPU**. Model loading and server startup happen before request timing.
 ''',
         'configuration': r'''## 1. Imports and editable configuration
 
@@ -404,7 +404,7 @@ The workload is structured clinical-trial questions on synthetic data with no pe
 
 Configure your GPU environment below, then run the cells in order to collect new measurements. Each experiment saves its results separately. Completed outputs are visible when a live execution has been saved. For the previous Dell measurements, use the reference links at the end.
 
-Follow [SETUP.md](../SETUP.md) and [the execution guide](../tutorial/RUN_ALL.md) first. The target is **Qwen3-4B**, `Qwen/Qwen3-4B`, on a **Linux NVIDIA GPU**. Model loading and server startup happen before request timing.
+Follow [docs/setup.md](../docs/setup.md) and [the execution guide](../tutorial/RUN_ALL.md) first. The target is **Qwen3-4B**, `Qwen/Qwen3-4B`, on a **Linux NVIDIA GPU**. Model loading and server startup happen before request timing.
 ''',
         'configuration': r'''## 1. Imports and editable configuration
 
@@ -480,7 +480,7 @@ The workload is structured clinical-trial questions on synthetic data with no pe
 
 Configure your GPU environment below, then run the cells in order to collect new measurements. Each experiment saves its results separately. Completed outputs are visible when a live execution has been saved. For the previous Dell measurements, use the reference links at the end.
 
-Follow [SETUP.md](../SETUP.md) and [the execution guide](../tutorial/RUN_ALL.md) first. The target is **Nemotron 3 Nano 4B**, `nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16`, on a **Linux NVIDIA GPU**. Model loading and server startup happen before request timing.
+Follow [docs/setup.md](../docs/setup.md) and [the execution guide](../tutorial/RUN_ALL.md) first. The target is **Nemotron 3 Nano 4B**, `nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16`, on a **Linux NVIDIA GPU**. Model loading and server startup happen before request timing.
 ''',
         'configuration': r'''## 1. Imports and editable configuration
 
@@ -554,7 +554,7 @@ The serving chapters used an HTTP API. Here we package the same **Qwen3-4B** bas
 
 We test one direct clinical SQL question with a short schema. This is a portability smoke, separate from the full planning/repair workload and GPU serving benchmarks.
 
-Configure the edge environment below, then run the cells in order. Reuse a validated export explicitly or perform conversion and export. **Generation always runs afresh in Live mode.** Install the [notebook environment](../SETUP.md). See [the edge setup guide](../tutorial/EXECUTORCH_MAC.md).
+Configure the edge environment below, then run the cells in order. Reuse a validated export explicitly or perform conversion and export. **Generation always runs afresh in Live mode.** Install the [notebook environment](../docs/setup.md). See [the edge setup guide](../tutorial/EXECUTORCH_MAC.md).
 ''',
         'edge-config': r'''## 1. Imports and editable configuration
 
@@ -598,7 +598,7 @@ Can the same **Nemotron 3 Nano 4B** hybrid checkpoint used in the serving chapte
 
 Nemotron-H includes Mamba recurrent state alongside attention. Qwen's adapter does not supply that state mapping. The following cells execute a **fresh configuration-only probe** of the installed exporter. Unsupported configuration is a valid finding; this chapter does not run native inference or report generation timings.
 
-Install the [notebook environment](../SETUP.md). Follow [the edge setup guide](../tutorial/EXECUTORCH_MAC.md), configure your edge Python, then run the cells in order. Downloads are opt-in; this check needs only the pinned `config.json`, not model weights.
+Install the [notebook environment](../docs/setup.md). Follow [the edge setup guide](../tutorial/EXECUTORCH_MAC.md), configure your edge Python, then run the cells in order. Downloads are opt-in; this check needs only the pinned `config.json`, not model weights.
 ''',
         'edge-config': r'''## 1. Imports and editable configuration
 
