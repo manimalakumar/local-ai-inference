@@ -67,7 +67,7 @@ def edge_portability(spec, *, execute=False, root=Path(".")):
                       wall_seconds=time.perf_counter() - started, model_sha256=sha256_file(model),
                       tokenizer_sha256=sha256_file(tokenizer), runner_sha256=sha256_file(runner),
                       reason="Startup/inference split is unknown if this runner emits no observer metrics.")
-        report_path = root / spec.get("operator_report", "tutorial/edge_operators.local.json")
+        report_path = root / spec.get("operator_report", "experiment-tracker/tutorial/edge_operators.local.json")
         if report_path.exists():
             report = json.loads(report_path.read_text())
             fallback, total = report.get("fallback_count"), report.get("operator_count")

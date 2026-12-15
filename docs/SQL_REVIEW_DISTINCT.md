@@ -12,12 +12,12 @@ zero-count groups, population/denominator, serious versus severe, and previous-c
 boundaries. Machine reference match is evidence, not a human verdict. The same exact SQL can
 have many occurrences; repetition is not broader question coverage.
 
-Use [the complete structured queue](sql_review_distinct.json) for every source JSON pointer,
+Use [the complete structured queue](../experiment-tracker/tutorial/sql_review_distinct.json) for every source JSON pointer,
 phase, variant, available machine scores and no-SQL failure. Each occurrence identifies where
 to read its original plan/attempt history. The SQL hash strips only outer whitespace and
 matches the scorer's review lookup; it does not normalize away semantic differences.
 
-After actual human review, add an entry to `tutorial/semantic_reviews.json` with `case_id`,
+After actual human review, add an entry to `experiment-tracker/tutorial/semantic_reviews.json` with `case_id`,
 `sql_sha256`, `reviewer`, `reviewed_at` (ISO date/time), boolean `correct`, and `rationale`.
 Do not fill these from automated scores or identify an AI draft as a human review.
 This generator only rebuilds the queue/packet and never changes submitted judgments.

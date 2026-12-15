@@ -14,7 +14,7 @@ from clinical_trial_mvp.tutorial.token_analysis import analyze, table
 
 
 def test_foundation_manifest_preserves_frozen_inputs_and_historical_sources():
-    manifest = json.loads((ROOT / 'tutorial/serving_foundation.json').read_text())
+    manifest = json.loads((ROOT / 'experiment-tracker/tutorial/serving_foundation.json').read_text())
     for path in manifest['files_sha256']:
         assert foundation.checked(ROOT, path)
     database_hash = manifest['files_sha256']['data/db/clinical_trials.duckdb']
@@ -89,7 +89,7 @@ def test_token_audit_uses_paired_targets_and_keeps_missing_counts_unknown():
     results = {name: replay.result('vllm', 'qwen', name)
                for name in ('fp16_cache_on', 'awq_w4a16_cache_on')}
     audit = analyze(results)
-    saved = json.loads((ROOT / 'tutorial/output_token_analysis.json').read_text())
+    saved = json.loads((ROOT / 'experiment-tracker/tutorial/output_token_analysis.json').read_text())
     saved.pop('label')
     assert audit == saved
     assert len(audit['per_case']) == 16

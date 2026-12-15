@@ -3,7 +3,7 @@
 One shared installation guide for the existing `local-ai-inference` repository. Read
 [00 — local serving](../notebooks/00_local_serving.ipynb) for the foundation or jump directly to
 [01 — Qwen optimization](../notebooks/01_qwen_optimization.ipynb). Configuration, modes,
-profile selection, execution and cleanup belong in [RUN_ALL.md](../tutorial/RUN_ALL.md).
+profile selection, execution and cleanup belong in [RUN_ALL.md](RUN_ALL.md).
 
 ## CPU notebook environment — all replay and plan chapters
 
@@ -11,7 +11,7 @@ From the repository root:
 
 ```bash
 python3.11 -m venv .venv
-.venv/bin/python -m pip install -r requirements/notebook.txt -c constraints/cpu-notebook-py311.txt
+.venv/bin/python -m pip install -r requirements/notebook.txt -c requirements/constraints/cpu-notebook-py311.txt
 .venv/bin/python -m pytest -q
 ```
 
@@ -25,7 +25,7 @@ For fresh inference, configure the appropriate runtime below, then run
 `unset LOCAL_AI_LAB_MODE` before launching Jupyter. Live remains the notebook default.
 The exact CPU pins were tested on macOS arm64, Python 3.11.15. See
 [current CI](https://github.com/manimalakumar/local-ai-inference/actions) and the
-[validation table](../tutorial/VALIDATION_STATUS.md) for the exact scope. This environment includes Jupyter, replay, plotting and test tools.
+[validation table](VALIDATION_STATUS.md) for the exact scope. This environment includes Jupyter, replay, plotting and test tools.
 It installs no vLLM, GPU Torch or model weights. See `experiment-tracker/environments/CPU_NOTEBOOK_ENVIRONMENT.json`.
 
 ## Notebook 00: Replay or run from scratch
@@ -73,10 +73,10 @@ Prepare the local configuration:
 .venv/bin/python scripts/tutorial/configure_local_foundation.py --gguf models/NVIDIA-Nemotron3-Nano-4B-Q4_K_M.gguf --server-python .venv-llama/bin/python
 ```
 
-This creates `tutorial/config/local-serving.local.json` and prints the server
+This creates `docs/config/local-serving.local.json` and prints the server
 command. Existing local configs are preserved; edit yours or choose a new
 `--config` path if one already exists. The committed local example is
-`tutorial/config/local-serving.example.json`.
+`docs/config/local-serving.example.json`.
 
 1. Run the printed command in a separate terminal, from the repository root.
 2. Wait for model loading to finish, then check readiness:
@@ -102,7 +102,7 @@ application-quality pass per profile and three direct-serving repetitions per
 question. One serving warmup is excluded from timing. The worked answer comes
 from your full-schema result. Model loading happens before request timing.
 
-Settings are in `tutorial/config/local-serving.local.json`:
+Settings are in `docs/config/local-serving.local.json`:
 
 | Setting | Purpose |
 |---|---|
@@ -148,7 +148,7 @@ shows fresh retrieval separately and does not overwrite the cache.
 
 Use the same GGUF file in Ollama and add its running endpoint to `servers` and
 `local_servers`. Match context, generation limits and hardware settings when
-comparing runtimes. The [local-serving experiment report](../baseline/mvp2/experiment-tracker/mvp2/serving/MILESTONE_REPORT.md)
+comparing runtimes. The [local-serving experiment report](../experiment-tracker/baseline/mvp2/experiment-tracker/mvp2/serving/MILESTONE_REPORT.md)
 contains the original model/import and serving settings.
 
 Each endpoint needs its own launch metadata: `runtime`, `model`, `engine_version`,
@@ -172,7 +172,7 @@ Replay needs no model or server.
 **Completed live session:** on 10 November 2026, notebook 00 ran on a Mac CPU
 using the pinned Nemotron Q4_K_M GGUF and an existing native **llama.cpp b11887**
 server. Full/retrieved schema experiments, local serving and a checked structured
-answer completed. See the [execution evidence and limitations](../tutorial/VALIDATION_STATUS.md)
+answer completed. See the [execution evidence and limitations](VALIDATION_STATUS.md)
 and [actual server provenance](../experiment-tracker/tutorial/foundation/live-nb00-20261110T051644_860809Z/server.json).
 
 **Still to validate from a fresh clone:** the complete installation, model
@@ -196,7 +196,7 @@ Its SHA-256 matches the recorded Dell baseline:
 f1a7100697b0980b56359632fde49d042fb147260da03931a53a3cbfa7f6830e
 ```
 
-[Data/schema/evaluation fingerprints](../tutorial/serving_foundation.json) cover the database,
+[Data/schema/evaluation fingerprints](../experiment-tracker/tutorial/serving_foundation.json) cover the database,
 CSVs, schema, reference cases and frozen retrieval cache. Chapter 00 checks the database and
 opens it read-only. No database rebuild is part of installation or replay.
 
@@ -264,8 +264,8 @@ docker pull nvcr.io/nim/nvidia/vllm-model-free-nim:2.1.5
 
 No second Docker installation/image is needed for the second model. The live workflow pins
 the local image digest; profile discovery and per-model settings are explained in the
-[shared NIM technical guide](../tutorial/NIM_MVP4.md). For gated/private images follow
+[shared NIM technical guide](NIM_MVP4.md). For gated/private images follow
 [NVIDIA's registry authentication instructions](https://docs.nvidia.com/nim/large-language-models/latest/get-started/installation.html).
 Credentials belong in environment variables, never notebooks, configs or Git.
 
-Once prerequisites are installed, continue to [configure and run](../tutorial/RUN_ALL.md).
+Once prerequisites are installed, continue to [configure and run](RUN_ALL.md).

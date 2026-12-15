@@ -42,7 +42,7 @@ def local_template():
 class FoundationStudy:
     def __init__(self, root, config=None):
         self.root = Path(root)
-        path = self.root / 'tutorial/config/local-serving.local.json'
+        path = self.root / 'docs/config/local-serving.local.json'
         self.config = dict(config if config is not None else
                            json.loads(path.read_text()) if path.exists() else local_template())
         self.mode = os.environ.get('LOCAL_AI_LAB_MODE', self.config.get('mode', 'live'))

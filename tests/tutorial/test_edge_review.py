@@ -52,12 +52,12 @@ def test_review_packet_covers_all_distinct_sources_without_entering_judgments():
     module=importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     packet=module.build()
-    assert packet == json.loads((ROOT/'tutorial/sql_review_distinct.json').read_text())
+    assert packet == json.loads((ROOT/'experiment-tracker/tutorial/sql_review_distinct.json').read_text())
     assert packet['distinct_outputs'] == 61 and len(packet['no_sql_outputs']) == 5
     assert len(packet['case_ids']) == 4
     from clinical_trial_mvp.tutorial.reviews import validate_reviews
     allowed = {(e['case_id'], e['sql_sha256']) for e in packet['outputs']}
-    reviews = validate_reviews(json.loads((ROOT/'tutorial/semantic_reviews.json').read_text())['reviews'], allowed=allowed)
+    reviews = validate_reviews(json.loads((ROOT/'experiment-tracker/tutorial/semantic_reviews.json').read_text())['reviews'], allowed=allowed)
     assert packet['reviewed_outputs'] == len(reviews)
     scopes=set()
     phases=set()
@@ -75,7 +75,7 @@ def test_review_packet_covers_all_distinct_sources_without_entering_judgments():
             assert record['case_id'] == e['case_id']
     assert scopes == {'vllm-qwen','vllm-nemotron','nim-qwen','nim-nemotron'}
     assert phases == {'cold','warm','cache_off'}
-    validate_reviews(json.loads((ROOT/'tutorial/semantic_reviews.json').read_text())['reviews'], allowed=allowed)
+    validate_reviews(json.loads((ROOT/'experiment-tracker/tutorial/semantic_reviews.json').read_text())['reviews'], allowed=allowed)
 
 
 def test_qwen_replay_rejects_corrupt_new_evidence_instead_of_using_smollm2(tmp_path):

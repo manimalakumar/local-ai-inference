@@ -5,10 +5,10 @@ later use; completing them is not part of the current educational/replay polish.
 
 **Human semantic review: pending, 0/4 cases reviewed.** The following are recorded Dell application outputs from the Qwen full-schema baseline. Machine execution and reference-result scores are shown as evidence, not human judgments. Repetition of these cases is not broader coverage.
 
-A reviewer should compare the question, plan, final SQL and reference definition, including grouping, denominator, date window, serious-versus-severe distinctions and required zero-count groups. Enter a named reviewer, date, exact SQL hash and boolean judgment in `tutorial/semantic_reviews.json` only after review. Do not copy the automated match bit as a human verdict.
+A reviewer should compare the question, plan, final SQL and reference definition, including grouping, denominator, date window, serious-versus-severe distinctions and required zero-count groups. Enter a named reviewer, date, exact SQL hash and boolean judgment in `experiment-tracker/tutorial/semantic_reviews.json` only after review. Do not copy the automated match bit as a human verdict.
 
 **Required comparison coverage:** continue with the [61-distinct-output packet](SQL_REVIEW_DISTINCT.md)
-and [structured queue](sql_review_distinct.json). It includes selected native/NIM application,
+and [structured queue](../experiment-tracker/tutorial/sql_review_distinct.json). It includes selected native/NIM application,
 direct-serving and paired cold/warm target outputs. Review each exact SQL, not only these
 four baseline examples. Human judgments remain empty until a person reviews them.
 

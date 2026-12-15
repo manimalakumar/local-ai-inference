@@ -13,7 +13,7 @@ from clinical_trial_mvp.serving.portable import display_command
 
 
 def matrix_commands(runtime, metadata=None, case_ids=(), base_url="http://127.0.0.1:8000"):
-    matrix = json.loads((ROOT / "serving/matrix.json").read_text())
+    matrix = json.loads((ROOT / "docs/config/serving-matrix.json").read_text())
     if runtime not in matrix["runtimes"]:
         raise ValueError("Unknown runtime")
     for mode in ("serving", "quality"):

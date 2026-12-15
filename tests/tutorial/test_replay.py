@@ -31,7 +31,7 @@ def test_replay_never_launches_downloads_or_calls_network(monkeypatch, runtime, 
     study.smoke()
     for name in study.configs:
         result = study.run(name)
-        archived = json.loads((ROOT / 'tutorial/recorded_runs.json').read_text())['studies'][f'{runtime}-{model}']
+        archived = json.loads((ROOT / 'experiment-tracker/tutorial/recorded_runs.json').read_text())['studies'][f'{runtime}-{model}']
         if name not in archived:
             assert result['status'] == 'unavailable' and not result.get('serving')
         else:
@@ -97,18 +97,18 @@ def test_guided_cache_interpretation_uses_paired_phase_not_warmed_summary():
 def test_two_figure_numeric_inputs_are_reproducible():
     module = load_script('render_findings')
     data = module.figure_data()
-    assert data == json.loads((ROOT / 'tutorial/figures/figure_data.json').read_text())
+    assert data == json.loads((ROOT / 'docs/figures/figure_data.json').read_text())
     assert len(data['caching']) == 4 and len(data['concurrency']) == 3
     assert data['distinct_questions'] == 4
     assert all(r['scheduler_capacity'] == 4 for r in data['concurrency'])
 
 
 def test_review_queue_does_not_invent_human_judgments():
-    queue = json.loads((ROOT / 'tutorial/sql_review_queue.json').read_text())
+    queue = json.loads((ROOT / 'experiment-tracker/tutorial/sql_review_queue.json').read_text())
     assert queue['reviewed_cases'] == 0 and len(queue['cases']) == 4
     assert all(c['reviewer'] is None and c['correct'] is None for c in queue['cases'])
     from clinical_trial_mvp.tutorial.reviews import validate_reviews
-    validate_reviews(json.loads((ROOT / 'tutorial/semantic_reviews.json').read_text())['reviews'])
+    validate_reviews(json.loads((ROOT / 'experiment-tracker/tutorial/semantic_reviews.json').read_text())['reviews'])
 
 
 def test_front_door_has_no_misplaced_hybrid_or_nim_cleanup_instructions():

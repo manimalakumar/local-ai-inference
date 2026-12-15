@@ -107,7 +107,7 @@ def response_example(study, name, case_id='eval_001'):
     case = next(c for c in json.loads((study.root / 'evals/evaluations.json').read_text()) if c['id'] == case_id)
     import hashlib
     from clinical_trial_mvp.tutorial.reviews import validate_reviews
-    path = study.root / 'tutorial/semantic_reviews.json'
+    path = study.root / 'experiment-tracker/tutorial/semantic_reviews.json'
     reviews = validate_reviews(json.loads(path.read_text())['reviews']) if path.exists() else {}
     sql = ((record.get('attempts') or [{}])[-1].get('sql') or '').strip()
     review = reviews.get((case_id, hashlib.sha256(sql.encode()).hexdigest())) if sql else None

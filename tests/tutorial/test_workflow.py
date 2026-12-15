@@ -58,7 +58,7 @@ def test_configuration_is_offline_and_model_specific_by_default(tmp_path):
     {'run_tag': '../escape'}, {'typo': True}, {'readiness_timeout_seconds': float('nan')},
     {'base_snapshot': None}, {'base_revision': True}])
 def test_config_rejects_mistyped_or_invalid_controls(tmp_path, delta):
-    path = tmp_path / 'tutorial/config/vllm-qwen.local.json'
+    path = tmp_path / 'docs/config/vllm-qwen.local.json'
     path.parent.mkdir(parents=True)
     path.write_text(json.dumps(delta))
     with pytest.raises(ValueError):

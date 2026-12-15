@@ -40,16 +40,16 @@ def test_rebuild_retains_outputs_only_for_identical_code_and_orders_duplicates(t
 
 @pytest.fixture
 def review_root(tmp_path):
-    packet=json.loads((ROOT/'tutorial/sql_review_distinct.json').read_text())
-    target=tmp_path/'tutorial'
-    target.mkdir()
+    packet=json.loads((ROOT/'experiment-tracker/tutorial/sql_review_distinct.json').read_text())
+    target=tmp_path/'experiment-tracker/tutorial'
+    target.mkdir(parents=True)
     (target/'sql_review_distinct.json').write_text(json.dumps(packet))
     (target/'semantic_reviews.json').write_text(json.dumps({'reviews': []}))
     return tmp_path
 
 
 def entry(root):
-    first=json.loads((root/'tutorial/sql_review_distinct.json').read_text())['outputs'][0]
+    first=json.loads((root/'experiment-tracker/tutorial/sql_review_distinct.json').read_text())['outputs'][0]
     return dict(case_id=first['case_id'],sql_sha256=first['sql_sha256'],reviewer='Fixture reviewer',
                 reviewed_at='2026-11-09',correct=False,rationale='Test fixture: an attributed verdict is independent of row match.')
 
@@ -60,27 +60,28 @@ def test_supplied_review_is_recorded_without_altering_immutable_measurements(rev
     result=module.record(item,review_root)
     assert result['reviewed_outputs']==1 and result['correct_outputs']==0
     assert result['unreviewed_outputs']==60
-    before=(review_root/'tutorial/semantic_reviews.json').read_bytes()
+    before=(review_root/'experiment-tracker/tutorial/semantic_reviews.json').read_bytes()
     with pytest.raises(ValueError,match='Duplicate'):
         module.record(item,review_root)
-    assert (review_root/'tutorial/semantic_reviews.json').read_bytes()==before
+    assert (review_root/'experiment-tracker/tutorial/semantic_reviews.json').read_bytes()==before
 
 
 @pytest.mark.parametrize('delta', [dict(correct='true'),dict(reviewed_at='yesterday'),dict(reviewer='  '),
     dict(rationale=''),dict(sql_sha256='wrong'),dict(sql_sha256='a'*64)])
 def test_invalid_or_unknown_human_review_never_partially_updates_file(review_root,delta):
     module=script('review_sql')
-    before=(review_root/'tutorial/semantic_reviews.json').read_bytes()
+    before=(review_root/'experiment-tracker/tutorial/semantic_reviews.json').read_bytes()
     with pytest.raises(ValueError):
         module.record({**entry(review_root),**delta},review_root)
-    assert (review_root/'tutorial/semantic_reviews.json').read_bytes()==before
+    assert (review_root/'experiment-tracker/tutorial/semantic_reviews.json').read_bytes()==before
 
 
 def test_packet_regeneration_merges_supplied_review_and_keeps_source_bytes(review_root):
     module=script('build_sql_review_packet')
-    for name in ('notebooks','experiment-tracker','evals'):
+    for name in ('notebooks','evals'):
         (review_root/name).symlink_to(ROOT/name,target_is_directory=True)
-    (review_root/'tutorial/recorded_runs.json').write_bytes((ROOT/'tutorial/recorded_runs.json').read_bytes())
+    (review_root/'experiment-tracker/mvp4').symlink_to(ROOT/'experiment-tracker/mvp4',target_is_directory=True)
+    (review_root/'experiment-tracker/tutorial/recorded_runs.json').write_bytes((ROOT/'experiment-tracker/tutorial/recorded_runs.json').read_bytes())
     supplied=entry(review_root)
     script('review_sql').record(supplied,review_root)
     packet=module.build(review_root)
@@ -92,7 +93,7 @@ def test_packet_regeneration_merges_supplied_review_and_keeps_source_bytes(revie
     assert semantic_scores([record],[supplied])==dict(correct=0,reviewed=1,total=1)
 
 
-@pytest.mark.parametrize('path',['tutorial/config/vllm-qwen.local.json','experiment-tracker/mvp4/workflow/server.log',
+@pytest.mark.parametrize('path',['docs/config/vllm-qwen.local.json','experiment-tracker/mvp4/workflow/server.log',
     'copy.zip','.huggingface/token','__MACOSX/x','models/model.safetensors','.git/config'])
 def test_clean_export_rejects_tracked_local_or_unreviewed_artifacts(tmp_path,path):
     module=script('export_tracked')
@@ -127,11 +128,11 @@ def test_response_inspection_shows_supplied_review_without_rewriting_recorded_sc
     case=dict(id='fixture',question='fixture question',reference_sql='SELECT 1')
     (tmp_path/'evals').mkdir()
     (tmp_path/'evals/evaluations.json').write_text(json.dumps([case]))
-    (tmp_path/'tutorial').mkdir()
+    (tmp_path/'experiment-tracker/tutorial').mkdir(parents=True)
     review=dict(case_id='fixture',sql_sha256=hashlib.sha256(sql.encode()).hexdigest(),
                 reviewer='Fixture reviewer',reviewed_at='2026-11-09',correct=False,
                 rationale='Fixture: identical rows need not satisfy the intended definition.')
-    (tmp_path/'tutorial/semantic_reviews.json').write_text(json.dumps({'reviews':[review]}))
+    (tmp_path/'experiment-tracker/tutorial/semantic_reviews.json').write_text(json.dumps({'reviews':[review]}))
     result=dict(records={'quality':[dict(case_id='fixture',attempts=[dict(sql=sql)],scores={'result_equivalence':True})]})
     study=SimpleNamespace(root=tmp_path,mode='live',results={'baseline':result},current_results=lambda:{'baseline':result})
     response=response_example(study,'baseline','fixture')

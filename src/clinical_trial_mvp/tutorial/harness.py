@@ -25,7 +25,7 @@ TUTORIAL_CASES = ("eval_001", "eval_002", "eval_005", "eval_007")
 
 
 def load_configurations(root=ROOT):
-    return json.loads((Path(root) / "tutorial/runtimes.json").read_text())
+    return json.loads((Path(root) / "docs/config/runtimes.json").read_text())
 
 
 def semantic_scores(records, reviews):
@@ -93,7 +93,7 @@ def serve_and_benchmark(spec, *, execute=False, root=ROOT, case_ids=TUTORIAL_CAS
         return result
     try:
         if spec["runtime"] == "nim":
-            path = root / spec.get("nim_profile", "tutorial/nim_profile.example.json")
+            path = root / spec.get("nim_profile", "docs/config/nim_profile.example.json")
             profile = nim_profile if nim_profile is not None else (json.loads(path.read_text()) if path.exists() else {})
             allowed, reason = nim_gate(profile, model=spec["model"], hardware=spec["hardware"],
                                        enabled=True, system=platform.system())
@@ -124,7 +124,7 @@ def serve_and_benchmark(spec, *, execute=False, root=ROOT, case_ids=TUTORIAL_CAS
         result["memory"] = memory.result()
         result["quality"]["sql_executed"] = sum(
             bool(r["attempts"] and r["attempts"][-1].get("execution_success")) for r in quality_records)
-        review_path = root / "tutorial/semantic_reviews.json"
+        review_path = root / "experiment-tracker/tutorial/semantic_reviews.json"
         reviews = json.loads(review_path.read_text()).get("reviews", []) if review_path.exists() else []
         result["quality"]["semantic"] = semantic_scores(quality_records, reviews)
         counts = [r["prompt_tokens"] for r in serving_records]

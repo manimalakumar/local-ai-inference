@@ -25,7 +25,7 @@ class EdgeStudy:
     def __init__(self, model, *, root=ROOT, mode=None, config=None):
         if model not in ('qwen','nemotron'):raise ValueError('Choose qwen or nemotron')
         self.root=Path(root);self.model=model
-        cfg=template(model);path=self.root/f'tutorial/config/edge-{model}.local.json'
+        cfg=template(model);path=self.root/f'docs/config/edge-{model}.local.json'
         if config is not None:cfg.update(config)
         elif path.exists():cfg.update(json.loads(path.read_text()))
         self.mode=mode if mode is not None else os.environ.get('LOCAL_AI_LAB_MODE',cfg['mode'])
@@ -44,7 +44,7 @@ class EdgeStudy:
 
     def preflight(self):
         if self.mode!='live':return dict(status='not_required',mode=self.mode,session_id=self.session_id)
-        if not self.python.is_file():raise ValueError('Set edge_python to an installed edge environment; see tutorial/EXECUTORCH_MAC.md')
+        if not self.python.is_file():raise ValueError('Set edge_python to an installed edge environment; see docs/EXECUTORCH_MAC.md')
         try:
             versions=json.loads(subprocess.check_output([str(self.python),'-c',
                 "import json,importlib.metadata as m; print(json.dumps({p:m.version(p) for p in ['executorch','torch','transformers','omegaconf']}))"],text=True,timeout=60))

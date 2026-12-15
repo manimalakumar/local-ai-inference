@@ -27,7 +27,7 @@ it does not need Torch/vLLM. The inference Python is separately configured as
 `/home/setup/.venv-vllm/bin/python` by default. No environment symlink is created.
 
 The script preserves existing configuration files. Review
-`tutorial/config/vllm-qwen.local.json` before the run:
+`docs/config/vllm-qwen.local.json` before the run:
 
 - `vllm_python`: the actual working absolute CUDA Python path.
 - `base_snapshot` and `awq_snapshot`: the two downloaded frozen Qwen folders.

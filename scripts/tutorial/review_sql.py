@@ -11,9 +11,9 @@ from clinical_trial_mvp.tutorial.reviews import validate_reviews
 
 def status(root=ROOT):
     root = Path(root)
-    packet = json.loads((root / 'tutorial/sql_review_distinct.json').read_text())
+    packet = json.loads((root / 'experiment-tracker/tutorial/sql_review_distinct.json').read_text())
     allowed = {(e['case_id'], e['sql_sha256']) for e in packet['outputs']}
-    reviews = json.loads((root / 'tutorial/semantic_reviews.json').read_text())['reviews']
+    reviews = json.loads((root / 'experiment-tracker/tutorial/semantic_reviews.json').read_text())['reviews']
     index = validate_reviews(reviews, allowed=allowed)
     return dict(distinct_outputs=len(allowed), reviewed_outputs=len(index),
                 unreviewed_outputs=len(allowed)-len(index),
@@ -27,9 +27,9 @@ def status(root=ROOT):
 def record(entry, root=ROOT):
     root = Path(root)
     status(root)  # Validate current records before appending; no partial update.
-    packet = json.loads((root / 'tutorial/sql_review_distinct.json').read_text())
+    packet = json.loads((root / 'experiment-tracker/tutorial/sql_review_distinct.json').read_text())
     allowed = {(e['case_id'], e['sql_sha256']) for e in packet['outputs']}
-    path = root / 'tutorial/semantic_reviews.json'
+    path = root / 'experiment-tracker/tutorial/semantic_reviews.json'
     document = json.loads(path.read_text())
     document['reviews'].append(entry)
     validate_reviews(document['reviews'], allowed=allowed)

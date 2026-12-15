@@ -2,7 +2,7 @@
 
 Notebooks 00–06 default to **Live**. Read the notebook without executing to inspect
 saved outputs where available. To collect new measurements, configure the relevant
-runtime, then execute cells in order. Installation instructions live in [docs/setup.md](../docs/setup.md).
+runtime, then execute cells in order. Installation instructions live in [docs/setup.md](setup.md).
 
 For Dell launch commands and standalone vLLM/SGLang checks, use [DELL_START.md](DELL_START.md).
 
@@ -34,7 +34,7 @@ Create one ignored per-machine configuration for each notebook:
 ```
 
 Change `--model` to `nemotron` for 02; use `--runtime nim` with each model for 03/04.
-Edit the printed `tutorial/config/<runtime>-<model>.local.json`. Example files are
+Edit the printed `docs/config/<runtime>-<model>.local.json`. Example files are
 committed; local paths and settings stay ignored. Reuse your existing Dell environments,
 model snapshots and model revision JSON files. No project environment symlink is needed.
 
@@ -105,8 +105,8 @@ After a kernel or OS crash, use saved process/container identity for explicit cl
 Follow [the edge guide](EXECUTORCH_MAC.md), then copy the relevant example:
 
 ```bash
-cp tutorial/config/edge-qwen.example.json tutorial/config/edge-qwen.local.json
-cp tutorial/config/edge-nemotron.example.json tutorial/config/edge-nemotron.local.json
+cp docs/config/edge-qwen.example.json docs/config/edge-qwen.local.json
+cp docs/config/edge-nemotron.example.json docs/config/edge-nemotron.local.json
 ```
 
 Set `edge_python` to your separate installed edge environment. Qwen's `artifact_dir`

@@ -57,7 +57,7 @@ the notebook dependencies:
 
 ```bash
 python3.11 -m venv .venv
-.venv/bin/python -m pip install -r requirements/notebook.txt -c constraints/cpu-notebook-py311.txt
+.venv/bin/python -m pip install -r requirements/notebook.txt -c requirements/constraints/cpu-notebook-py311.txt
 LOCAL_AI_LAB_MODE=replay .venv/bin/python -m jupyter lab notebooks/
 ```
 
@@ -77,7 +77,7 @@ unset LOCAL_AI_LAB_MODE
 .venv/bin/python -m jupyter lab notebooks/
 ```
 
-Then select **Run All**. Follow [RUN_ALL.md](tutorial/RUN_ALL.md) for checkpoint,
+Then select **Run All**. Follow [RUN_ALL.md](docs/RUN_ALL.md) for checkpoint,
 profile, startup and cleanup settings.
 
 | Mode | What happens |
@@ -106,7 +106,7 @@ Qwen3-4B and NVIDIA Nemotron 3 Nano 4B were loaded as FP16; Nemotron retained FP
 Mamba SSM state. NIM used a vLLM backend—it was not automatically a TensorRT conversion.
 
 GPU runtimes are separate from the CPU notebook environment. Start with
-[installation prerequisites](docs/setup.md), then [configuration and execution](tutorial/RUN_ALL.md).
+[installation prerequisites](docs/setup.md), then [configuration and execution](docs/RUN_ALL.md).
 NIM also requires Docker, NVIDIA Container Toolkit, and a profile selected for your
 model/image/GPU combination. Compatibility on the recorded laptop doesn't establish
 compatibility on every 16 GB GPU.
@@ -114,14 +114,15 @@ compatibility on every 16 GB GPU.
 The CPU environment is pinned for Python 3.11.15. Check the
 [current hosted CI](https://github.com/manimalakumar/local-ai-inference/actions)
 for the exact commit being reviewed; an older passing run does not validate a newer commit.
-The [validation table](tutorial/VALIDATION_STATUS.md) distinguishes published Live
+The [validation table](docs/VALIDATION_STATUS.md) distinguishes published Live
 sessions, Replay, compatibility probes and cleanup evidence. See also
 [package metadata](experiment-tracker/environments/CPU_NOTEBOOK_ENVIRONMENT.json) and [validation history](docs/validation.md).
 
-Supporting documentation is in [`docs/`](docs/), dependency profiles in
-[`requirements/`](requirements/), and environment snapshots in
-[`experiment-tracker/environments/`](experiment-tracker/environments/).
-The [inherited baseline](baseline/README.md) and [third-party notes](docs/third-party.md)
+Supporting guides and runtime configuration are in [`docs/`](docs/README.md) and
+[`docs/config/`](docs/config/). Dependency profiles and exact pins are together in
+[`requirements/`](requirements/). Measurements, result indexes and environment
+snapshots live in [`experiment-tracker/`](experiment-tracker/).
+The [inherited baseline](experiment-tracker/baseline/README.md) and [third-party notes](docs/third-party.md)
 retain the project's provenance and dependency information.
 
   

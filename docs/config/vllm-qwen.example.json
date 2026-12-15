@@ -19,5 +19,5 @@
   "nim_image": null,
   "nim_image_tag": "nvcr.io/nim/nvidia/vllm-model-free-nim:2.1.5",
   "nim_profile_id": null,
-  "nim_profile_path": "tutorial/nim_qwen.local.json"
+  "nim_profile_path": "docs/config/nim_qwen.local.json"
 }

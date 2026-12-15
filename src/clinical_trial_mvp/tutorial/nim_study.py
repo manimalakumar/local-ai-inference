@@ -213,7 +213,7 @@ def configurations(key, *, run_tag='run01'):
                 'base_url': 'http://127.0.0.1:8000', 'context': 8192, 'dtype': 'float16',
                 'quantization': None, 'prefix_cache': False, 'profile': 'full', 'concurrency': 1,
                 'max_tokens': 1024, 'repeats': 5, 'warmups': 1, 'structured_outputs': False,
-                'nim_profile': f'tutorial/nim_{key}.local.json',
+                'nim_profile': f'docs/config/nim_{key}.local.json',
                 'provenance': f'experiment-tracker/mvp4/nim/provenance/{key}-{run_tag}.json'}
     return {name: {**baseline, **delta, 'experiment': f'MVP4/NIM/{key}/{name}'}
             for name, delta in {'smoke': {'repeats': 1}, 'baseline': {},

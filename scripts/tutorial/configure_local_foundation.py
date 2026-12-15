@@ -15,7 +15,7 @@ def main(argv=None):
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--gguf',required=True,type=Path)
     parser.add_argument('--server-python',required=True)
-    parser.add_argument('--config',type=Path,default=ROOT/'tutorial/config/local-serving.local.json')
+    parser.add_argument('--config',type=Path,default=ROOT/'docs/config/local-serving.local.json')
     parser.add_argument('--mode',choices=['live','plan'],default='live')
     args=parser.parse_args(argv)
     if args.config.exists():parser.error('Local config exists; edit it or choose a new --config path')

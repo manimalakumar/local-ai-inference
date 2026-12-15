@@ -168,8 +168,8 @@ def run_root(tmp_path):
         target=tmp_path/name
         target.parent.mkdir(parents=True,exist_ok=True)
         shutil.copy2(ROOT/name,target)
-    (tmp_path/'tutorial').mkdir(exist_ok=True)
-    (tmp_path/'tutorial/semantic_reviews.json').write_text(json.dumps({'reviews': []}))
+    (tmp_path/'experiment-tracker/tutorial').mkdir(parents=True,exist_ok=True)
+    (tmp_path/'experiment-tracker/tutorial/semantic_reviews.json').write_text(json.dumps({'reviews': []}))
     (tmp_path/'src').symlink_to(ROOT/'src',target_is_directory=True)
     return tmp_path
 

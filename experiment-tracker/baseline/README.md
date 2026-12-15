@@ -34,13 +34,13 @@ MVP3's imported Dell notebook summaries retain vLLM/SGLang concurrency 1/2/4 res
 They report 3/4 SQL executions and 2/4 reference matches in their displayed final tables.
 They lack complete raw Dell request records and launch/model/database fingerprints;
 they remain explicitly labeled notebook summaries with unverified pairing. Source notebook
-archives and the imported summary JSONs are preserved under `baseline/mvp3/`.
+archives and the imported summary JSONs are preserved under `experiment-tracker/baseline/mvp3/`.
 See [the original results/portability report](mvp3/tutorial/RESULTS_PORTABILITY.md).
 
 The separate ExecuTorch case used SmolLM2-135M on M4 Pro CPU, with **0.199 s** native
 single-request inference, **0.076 s** model load and about **1018 MiB** sampled process
 RSS. It did not measure clinical SQL correctness or GPU VRAM. See
-[the retained reproduction record](../tutorial/EXECUTORCH_MAC.md).
+[the retained reproduction record](../../docs/EXECUTORCH_MAC.md).
 
 ## New MVP4 work
 

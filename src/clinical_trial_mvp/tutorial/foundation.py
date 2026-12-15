@@ -9,7 +9,7 @@ from clinical_trial_mvp.tutorial.harness import TUTORIAL_CASES
 
 
 def checked(root, relative):
-    manifest = json.loads((Path(root) / 'tutorial/serving_foundation.json').read_text())
+    manifest = json.loads((Path(root) / 'experiment-tracker/tutorial/serving_foundation.json').read_text())
     data = (Path(root) / relative).read_bytes()
     if hashlib.sha256(data).hexdigest() != manifest['files_sha256'][relative]:
         raise ValueError('Foundation evidence/data checksum mismatch: ' + relative)
@@ -46,7 +46,7 @@ def contexts(root):
 
 
 def mac_history(root):
-    manifest = json.loads((Path(root) / 'tutorial/serving_foundation.json').read_text())
+    manifest = json.loads((Path(root) / 'experiment-tracker/tutorial/serving_foundation.json').read_text())
     for path in manifest['report_sources']:
         checked(root, path)
     return dict(origin='Loading results.',
@@ -80,7 +80,7 @@ def local_serving_results_table(rows):
 def local_answer_example(root):
     """Load an actual Nemotron GGUF/llama.cpp answer from the MVP3 source tree."""
     root = Path(root)
-    folder = root / 'baseline/mvp1/experiment-tracker/local-answer-example'
+    folder = root / 'experiment-tracker/baseline/mvp1/experiment-tracker/local-answer-example'
     name = 'eval_20260926T222549_800940Z'
     raw = (folder / (name + '.jsonl')).read_bytes()
     manifest = json.loads((folder / (name + '_manifest.json')).read_text())
@@ -172,11 +172,11 @@ def baseline_results_summary(study, history, answer):
 
 def gpu_history(root):
     root = Path(root)
-    manifest = json.loads((root / 'tutorial/serving_foundation.json').read_text())
+    manifest = json.loads((root / 'experiment-tracker/tutorial/serving_foundation.json').read_text())
     rows = []
     for path in manifest['gpu_summaries']:
         result = json.loads(checked(root, path))
-        archive = 'baseline/mvp3/' + result['source']['archive']
+        archive = 'experiment-tracker/baseline/mvp3/' + result['source']['archive']
         # Notebook copies live in the pinned Git history. The imported JSON is
         # still checked byte-for-byte above; retain its original source hash.
         expected = manifest['notebook_history_sha256'].get(archive)

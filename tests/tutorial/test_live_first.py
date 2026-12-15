@@ -21,7 +21,7 @@ def live(tmp_path, model='qwen', runtime='vllm'):
 
 
 def test_explicit_mode_overrides_stale_local_mode_and_legacy_execute(tmp_path):
-    path=tmp_path/'tutorial/config/vllm-qwen.local.json';path.parent.mkdir(parents=True)
+    path=tmp_path/'docs/config/vllm-qwen.local.json';path.parent.mkdir(parents=True)
     path.write_text(json.dumps(dict(mode='replay',execute=False)))
     study=w.Study('vllm','qwen',root=tmp_path,mode='live')
     assert study.live and study.results=={} and 'execute' not in study.config

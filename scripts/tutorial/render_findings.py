@@ -35,7 +35,7 @@ def render(root=ROOT):
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
     data = figure_data(root)
-    folder = Path(root) / 'tutorial/figures'
+    folder = Path(root) / 'docs/figures'
     folder.mkdir(parents=True, exist_ok=True)
     plt.rcParams.update({'font.size': 11, 'axes.spines.top': False, 'axes.spines.right': False,
                          'figure.facecolor': '#ffffff', 'axes.titleweight': 'bold', 'svg.fonttype': 'none',

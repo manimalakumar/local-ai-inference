@@ -228,7 +228,7 @@ def test_notebook_scopes_keep_qwen_strategy_and_make_nemotron_awq_optional():
 
 def test_qwen_original_source_hash_is_retained_with_its_git_history_reference():
     path = Path('notebooks/local AI optimization - Qwen.ipynb')
-    lineage = json.loads((ROOT / 'baseline/SOURCE_LINEAGE.json').read_text())
+    lineage = json.loads((ROOT / 'experiment-tracker/baseline/SOURCE_LINEAGE.json').read_text())
     manifest = json.loads((ROOT / 'experiment-tracker/mvp4/recorded_manifest.json').read_text())
     archived = 'notebooks/history/dell-2026-11-07/source-Qwen-before-Dell.ipynb'
     assert len(manifest['notebook_history_commit']) == 40

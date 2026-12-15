@@ -12,11 +12,11 @@ __pycache__/
 .ruff_cache/
 .ipynb_checkpoints/
 .local-serving/
-tutorial/*.local.json
-tutorial/*.log
+experiment-tracker/tutorial/*.local.json
+experiment-tracker/tutorial/*.log
 .venv-*/
 .venv-*
-tutorial/config/*.local.json
+docs/config/*.local.json
 *.local.json
 *.zip
 .cache/

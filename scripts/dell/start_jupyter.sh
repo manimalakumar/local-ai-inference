@@ -38,11 +38,11 @@ from pathlib import Path
 import sys
 root = Path(sys.argv[1])
 for model in ('qwen', 'nemotron'):
-    path = root / f'tutorial/config/vllm-{model}.local.json'
+    path = root / f'docs/config/vllm-{model}.local.json'
     if path.exists():
         print('Keeping existing configuration:', path)
         continue
-    cfg = json.loads((root / f'tutorial/config/vllm-{model}.example.json').read_text())
+    cfg = json.loads((root / f'docs/config/vllm-{model}.example.json').read_text())
     cfg['vllm_python'] = str(Path(sys.argv[2]).expanduser())
     with path.open('x') as stream:
         json.dump(cfg, stream, indent=2)

@@ -152,7 +152,7 @@ for Qwen.
 right definitions and joins to produce a useful structured answer. Read latency
 and result matches together when choosing how much context to provide.
 
-See [the schema-comparison settings and detailed results](../baseline/mvp1/experiment-tracker/MVP1_Q4_30_CASE_REPORT.md).
+See [the schema-comparison settings and detailed results](../experiment-tracker/baseline/mvp1/experiment-tracker/MVP1_Q4_30_CASE_REPORT.md).
 ''',
         '90c6cb614df5': r'''## 3. Serve the same model through llama.cpp and Ollama
 
@@ -189,7 +189,7 @@ this serving choice alongside timing. These measurements cover individual model
 requests; evaluate the resulting structured answers separately.
 
 Each row summarizes three measured requests per prompt and runtime. See
-[the serving setup, prompts and detailed results](../baseline/mvp2/experiment-tracker/mvp2/serving/MILESTONE_REPORT.md).
+[the serving setup, prompts and detailed results](../experiment-tracker/baseline/mvp2/experiment-tracker/mvp2/serving/MILESTONE_REPORT.md).
 ''',
         '18c915d61247': r'''## 4. Follow one question through to a structured answer
 
@@ -222,7 +222,7 @@ The workload is structured clinical-trial questions on synthetic data with no pe
 
 Configure your GPU environment below, then run the cells in order to collect new measurements. Each experiment saves its results separately. Completed outputs are visible when a live execution has been saved. For the previous Dell measurements, use the reference links at the end.
 
-Follow [docs/setup.md](../docs/setup.md) and [the execution guide](../tutorial/RUN_ALL.md) first. The target is **Qwen3-4B**, `Qwen/Qwen3-4B`, on a **Linux NVIDIA GPU**. Model loading and server startup happen before request timing.
+Follow [docs/setup.md](../docs/setup.md) and [the execution guide](../docs/RUN_ALL.md) first. The target is **Qwen3-4B**, `Qwen/Qwen3-4B`, on a **Linux NVIDIA GPU**. Model loading and server startup happen before request timing.
 ''',
         'configuration': r'''## 1. Imports and editable configuration
 
@@ -290,9 +290,9 @@ Save the notebook to retain genuine Live outputs. Native servers stop after each
 ''',
         'references': r'''## Reference: previously measured results
 
-The previous Dell measurements remain unchanged in [the results guide](../tutorial/RESULTS.md) and [the original executed notebook](https://github.com/manimalakumar/local-ai-inference/blob/ff90a9b876c73e8b9bec8f8c8bea89bc617a26a2/notebooks/history/dell-2026-11-07/local%20AI%20optimization%20-%20Qwen.ipynb). Select `MODE="replay"` explicitly to rebuild their tables. They are not measurements from this Live session.
+The previous Dell measurements remain unchanged in [the results guide](../docs/RESULTS.md) and [the original executed notebook](https://github.com/manimalakumar/local-ai-inference/blob/ff90a9b876c73e8b9bec8f8c8bea89bc617a26a2/notebooks/history/dell-2026-11-07/local%20AI%20optimization%20-%20Qwen.ipynb). Select `MODE="replay"` explicitly to rebuild their tables. They are not measurements from this Live session.
 
-[Execution and troubleshooting](../tutorial/RUN_ALL.md) · [SQL review packet](../tutorial/SQL_REVIEW.md)
+[Execution and troubleshooting](../docs/RUN_ALL.md) · [SQL review packet](../docs/SQL_REVIEW.md)
 ''',
     },
     '02_nemotron_optimization.ipynb': {
@@ -304,7 +304,7 @@ The workload is structured clinical-trial questions on synthetic data with no pe
 
 Configure your GPU environment below, then run the cells in order to collect new measurements. Each experiment saves its results separately. Completed outputs are visible when a live execution has been saved. For the previous Dell measurements, use the reference links at the end.
 
-Follow [docs/setup.md](../docs/setup.md) and [the execution guide](../tutorial/RUN_ALL.md) first. The target is **Nemotron 3 Nano 4B**, `nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16`, on a **Linux NVIDIA GPU**. Model loading and server startup happen before request timing.
+Follow [docs/setup.md](../docs/setup.md) and [the execution guide](../docs/RUN_ALL.md) first. The target is **Nemotron 3 Nano 4B**, `nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16`, on a **Linux NVIDIA GPU**. Model loading and server startup happen before request timing.
 ''',
         'configuration': r'''## 1. Imports and editable configuration
 
@@ -390,9 +390,9 @@ Save the notebook to retain genuine Live outputs. Native servers stop after each
 ''',
         'references': r'''## Reference: previously measured results
 
-The previous Dell measurements remain unchanged in [the results guide](../tutorial/RESULTS.md) and [the original executed notebook](https://github.com/manimalakumar/local-ai-inference/blob/ff90a9b876c73e8b9bec8f8c8bea89bc617a26a2/notebooks/history/dell-2026-11-07/local%20AI%20optimization%20-%20Nemotron.ipynb). Select `MODE="replay"` explicitly to rebuild their tables. They are not measurements from this Live session.
+The previous Dell measurements remain unchanged in [the results guide](../docs/RESULTS.md) and [the original executed notebook](https://github.com/manimalakumar/local-ai-inference/blob/ff90a9b876c73e8b9bec8f8c8bea89bc617a26a2/notebooks/history/dell-2026-11-07/local%20AI%20optimization%20-%20Nemotron.ipynb). Select `MODE="replay"` explicitly to rebuild their tables. They are not measurements from this Live session.
 
-[Execution and troubleshooting](../tutorial/RUN_ALL.md) · [SQL review packet](../tutorial/SQL_REVIEW.md)
+[Execution and troubleshooting](../docs/RUN_ALL.md) · [SQL review packet](../docs/SQL_REVIEW.md)
 ''',
     },
     '03_qwen_nim.ipynb': {
@@ -404,7 +404,7 @@ The workload is structured clinical-trial questions on synthetic data with no pe
 
 Configure your GPU environment below, then run the cells in order to collect new measurements. Each experiment saves its results separately. Completed outputs are visible when a live execution has been saved. For the previous Dell measurements, use the reference links at the end.
 
-Follow [docs/setup.md](../docs/setup.md) and [the execution guide](../tutorial/RUN_ALL.md) first. The target is **Qwen3-4B**, `Qwen/Qwen3-4B`, on a **Linux NVIDIA GPU**. Model loading and server startup happen before request timing.
+Follow [docs/setup.md](../docs/setup.md) and [the execution guide](../docs/RUN_ALL.md) first. The target is **Qwen3-4B**, `Qwen/Qwen3-4B`, on a **Linux NVIDIA GPU**. Model loading and server startup happen before request timing.
 ''',
         'configuration': r'''## 1. Imports and editable configuration
 
@@ -466,9 +466,9 @@ Save the notebook to retain genuine Live outputs. Native servers stop after each
 ''',
         'references': r'''## Reference: previously measured results
 
-The previous Dell measurements remain unchanged in [the results guide](../tutorial/RESULTS.md) and [the original executed notebook](https://github.com/manimalakumar/local-ai-inference/blob/ff90a9b876c73e8b9bec8f8c8bea89bc617a26a2/notebooks/history/dell-2026-11-07/local%20AI%20optimization%20-%20NIM%20Qwen.ipynb). Select `MODE="replay"` explicitly to rebuild their tables. They are not measurements from this Live session.
+The previous Dell measurements remain unchanged in [the results guide](../docs/RESULTS.md) and [the original executed notebook](https://github.com/manimalakumar/local-ai-inference/blob/ff90a9b876c73e8b9bec8f8c8bea89bc617a26a2/notebooks/history/dell-2026-11-07/local%20AI%20optimization%20-%20NIM%20Qwen.ipynb). Select `MODE="replay"` explicitly to rebuild their tables. They are not measurements from this Live session.
 
-[Execution and troubleshooting](../tutorial/RUN_ALL.md) · [SQL review packet](../tutorial/SQL_REVIEW.md)
+[Execution and troubleshooting](../docs/RUN_ALL.md) · [SQL review packet](../docs/SQL_REVIEW.md)
 ''',
     },
     '04_nemotron_nim.ipynb': {
@@ -480,7 +480,7 @@ The workload is structured clinical-trial questions on synthetic data with no pe
 
 Configure your GPU environment below, then run the cells in order to collect new measurements. Each experiment saves its results separately. Completed outputs are visible when a live execution has been saved. For the previous Dell measurements, use the reference links at the end.
 
-Follow [docs/setup.md](../docs/setup.md) and [the execution guide](../tutorial/RUN_ALL.md) first. The target is **Nemotron 3 Nano 4B**, `nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16`, on a **Linux NVIDIA GPU**. Model loading and server startup happen before request timing.
+Follow [docs/setup.md](../docs/setup.md) and [the execution guide](../docs/RUN_ALL.md) first. The target is **Nemotron 3 Nano 4B**, `nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16`, on a **Linux NVIDIA GPU**. Model loading and server startup happen before request timing.
 ''',
         'configuration': r'''## 1. Imports and editable configuration
 
@@ -542,9 +542,9 @@ Save the notebook to retain genuine Live outputs. Native servers stop after each
 ''',
         'references': r'''## Reference: previously measured results
 
-The previous Dell measurements remain unchanged in [the results guide](../tutorial/RESULTS.md) and [the original executed notebook](https://github.com/manimalakumar/local-ai-inference/blob/ff90a9b876c73e8b9bec8f8c8bea89bc617a26a2/notebooks/history/dell-2026-11-07/local%20AI%20optimization%20-%20NIM%20Nemotron.ipynb). Select `MODE="replay"` explicitly to rebuild their tables. They are not measurements from this Live session.
+The previous Dell measurements remain unchanged in [the results guide](../docs/RESULTS.md) and [the original executed notebook](https://github.com/manimalakumar/local-ai-inference/blob/ff90a9b876c73e8b9bec8f8c8bea89bc617a26a2/notebooks/history/dell-2026-11-07/local%20AI%20optimization%20-%20NIM%20Nemotron.ipynb). Select `MODE="replay"` explicitly to rebuild their tables. They are not measurements from this Live session.
 
-[Execution and troubleshooting](../tutorial/RUN_ALL.md) · [SQL review packet](../tutorial/SQL_REVIEW.md)
+[Execution and troubleshooting](../docs/RUN_ALL.md) · [SQL review packet](../docs/SQL_REVIEW.md)
 ''',
     },
     '05_edge_portability_executorch.ipynb': {
@@ -554,7 +554,7 @@ The serving chapters used an HTTP API. Here we package the same **Qwen3-4B** bas
 
 We test one direct clinical SQL question with a short schema. This is a portability smoke, separate from the full planning/repair workload and GPU serving benchmarks.
 
-Configure the edge environment below, then run the cells in order. Reuse a validated export explicitly or perform conversion and export. **Generation always runs afresh in Live mode.** Install the [notebook environment](../docs/setup.md). See [the edge setup guide](../tutorial/EXECUTORCH_MAC.md).
+Configure the edge environment below, then run the cells in order. Reuse a validated export explicitly or perform conversion and export. **Generation always runs afresh in Live mode.** Install the [notebook environment](../docs/setup.md). See [the edge setup guide](../docs/EXECUTORCH_MAC.md).
 ''',
         'edge-config': r'''## 1. Imports and editable configuration
 
@@ -588,7 +588,7 @@ The edge stages execute in foreground child processes and retain no serving proc
 ''',
         'edge-reference': r'''## Reference: previously measured results
 
-The [edge guide](../tutorial/EXECUTORCH_MAC.md) preserves the previous Qwen native run and Nemotron compatibility check. Choose `MODE="replay"` explicitly to inspect those records. The saved artifacts and historical records remain unchanged; they are not results from a new Live execution.
+The [edge guide](../docs/EXECUTORCH_MAC.md) preserves the previous Qwen native run and Nemotron compatibility check. Choose `MODE="replay"` explicitly to inspect those records. The saved artifacts and historical records remain unchanged; they are not results from a new Live execution.
 ''',
     },
     '06_nemotron_executorch.ipynb': {
@@ -598,7 +598,7 @@ Can the same **Nemotron 3 Nano 4B** hybrid checkpoint used in the serving chapte
 
 Nemotron-H includes Mamba recurrent state alongside attention. Qwen's adapter does not supply that state mapping. The following cells execute a **fresh configuration-only probe** of the installed exporter. Unsupported configuration is a valid finding; this chapter does not run native inference or report generation timings.
 
-Install the [notebook environment](../docs/setup.md). Follow [the edge setup guide](../tutorial/EXECUTORCH_MAC.md), configure your edge Python, then run the cells in order. Downloads are opt-in; this check needs only the pinned `config.json`, not model weights.
+Install the [notebook environment](../docs/setup.md). Follow [the edge setup guide](../docs/EXECUTORCH_MAC.md), configure your edge Python, then run the cells in order. Downloads are opt-in; this check needs only the pinned `config.json`, not model weights.
 ''',
         'edge-config': r'''## 1. Imports and editable configuration
 
@@ -624,7 +624,7 @@ The edge stages execute in foreground child processes and retain no serving proc
 ''',
         'edge-reference': r'''## Reference: previously measured results
 
-The [edge guide](../tutorial/EXECUTORCH_MAC.md) preserves the previous Qwen native run and Nemotron compatibility check. Choose `MODE="replay"` explicitly to inspect those records. The saved artifacts and historical records remain unchanged; they are not results from a new Live execution.
+The [edge guide](../docs/EXECUTORCH_MAC.md) preserves the previous Qwen native run and Nemotron compatibility check. Choose `MODE="replay"` explicitly to inspect those records. The saved artifacts and historical records remain unchanged; they are not results from a new Live execution.
 ''',
     },
 }
@@ -676,7 +676,7 @@ CHAPTER_PROSE['01_qwen_optimization.ipynb']['method'] = CHAPTER_PROSE['01_qwen_o
     'Hold the schema, four questions, seed 42, temperature 0, cap 1024 and context limit 8192 fixed.',
     'For the first four precision/cache variants, hold the schema, four questions, seed 42, temperature 0, output cap 1,024, scheduling capacity 4 and context limit 8,192 fixed. Subsequent experiments each change one control from fp16_cache_off; capacity experiments keep concurrency at four clients. Compare capacity 1/2/4 using batch_capacity_1, batch_capacity_2 and concurrency_4.')
 CHAPTER_PROSE['02_nemotron_optimization.ipynb']['prepare'] += '''
-For the optional AWQ attempt, edit `tutorial/config/vllm-nemotron.local.json` before starting the notebook: set `run_awq=true`, `awq_source` to a compatible checkpoint repository, `awq_revision` to its exact 40-character commit SHA, `awq_derivation` to the documented link to your exact base revision, and `awq_snapshot` to its local directory. Set `download_models=true` only if you want the pinned checkpoint downloaded. The final AWQ cell validates architecture, tokenizer and 4-bit AWQ metadata, starts the server and runs a SQL smoke before benchmarking. Without a compatible source, leave `run_awq=false`; the core experiments still run. Other four-bit formats are not interchangeable with AWQ.
+For the optional AWQ attempt, edit `docs/config/vllm-nemotron.local.json` before starting the notebook: set `run_awq=true`, `awq_source` to a compatible checkpoint repository, `awq_revision` to its exact 40-character commit SHA, `awq_derivation` to the documented link to your exact base revision, and `awq_snapshot` to its local directory. Set `download_models=true` only if you want the pinned checkpoint downloaded. The final AWQ cell validates architecture, tokenizer and 4-bit AWQ metadata, starts the server and runs a SQL smoke before benchmarking. Without a compatible source, leave `run_awq=false`; the core experiments still run. Other four-bit formats are not interchangeable with AWQ.
 '''
 
 # Synchronize the learner edits with the builders; hardware evidence lives in docs/JSON.

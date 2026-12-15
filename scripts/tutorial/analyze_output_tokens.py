@@ -15,7 +15,7 @@ def main():
                for name in ('fp16_cache_on', 'awq_w4a16_cache_on')}
     analysis = analyze(results)
     analysis['label'] = 'recorded Dell measurement'
-    (ROOT / 'tutorial/output_token_analysis.json').write_text(json.dumps(analysis, indent=2) + '\n')
+    (ROOT / 'experiment-tracker/tutorial/output_token_analysis.json').write_text(json.dumps(analysis, indent=2) + '\n')
     print(table(analysis))
 
 

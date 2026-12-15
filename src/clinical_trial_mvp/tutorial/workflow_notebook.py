@@ -31,7 +31,7 @@ The workload is structured clinical-trial questions on synthetic data with no pe
 
 Configure your GPU environment below, then run the cells in order to collect new measurements. Each experiment saves its results separately. Completed outputs are visible when a live execution has been saved. For the previous Dell measurements, use the reference links at the end.
 
-Follow [docs/setup.md](../docs/setup.md) and [the execution guide](../tutorial/RUN_ALL.md) first. The target is **{label}**, `{model_id}`, on a **Linux NVIDIA GPU**. Model loading and server startup happen before request timing.''')
+Follow [docs/setup.md](../docs/setup.md) and [the execution guide](../docs/RUN_ALL.md) first. The target is **{label}**, `{model_id}`, on a **Linux NVIDIA GPU**. Model loading and server startup happen before request timing.''')
     md('configuration','''## 1. Imports and editable configuration
 
 `MODE` controls execution: **live** collects new inference; **plan** previews commands; **replay** explicitly reads archived results. It overrides an older local JSON mode. CPU validation supplies `LOCAL_AI_LAB_MODE=plan` or `replay` before executing these cells.
@@ -50,7 +50,7 @@ from clinical_trial_mvp.tutorial.teaching import server_example, request_example
 MODE = "live"  # "plan" previews commands; "replay" displays archived results
 MODE = os.environ.get('LOCAL_AI_LAB_MODE', MODE)  # Explicit CPU validation override.
 CONFIG = read_config('{runtime}', '{model}', root=ROOT, mode=MODE)
-# Edit CONFIG here or the matching tutorial/config/*.local.json before continuing.
+# Edit CONFIG here or the matching docs/config/*.local.json before continuing.
 if 'study' in globals():
     study.close()
 study = Study('{runtime}', '{model}', root=ROOT, config=CONFIG, mode=MODE)
@@ -128,9 +128,9 @@ Save the notebook to retain genuine Live outputs. Native servers stop after each
     if (runtime, model) == ('nim', 'nemotron'):
         md('references',f'''## Reference: previously measured results
 
-The previous Dell measurements remain unchanged in [the results guide](../tutorial/RESULTS.md) and [the original executed notebook](https://github.com/manimalakumar/local-ai-inference/blob/ff90a9b876c73e8b9bec8f8c8bea89bc617a26a2/notebooks/history/dell-2026-11-07/{ARCHIVE_FILENAMES[(runtime,model)].replace(' ','%20')}). Select `MODE="replay"` explicitly to rebuild their tables. They are not measurements from this Live session.
+The previous Dell measurements remain unchanged in [the results guide](../docs/RESULTS.md) and [the original executed notebook](https://github.com/manimalakumar/local-ai-inference/blob/ff90a9b876c73e8b9bec8f8c8bea89bc617a26a2/notebooks/history/dell-2026-11-07/{ARCHIVE_FILENAMES[(runtime,model)].replace(' ','%20')}). Select `MODE="replay"` explicitly to rebuild their tables. They are not measurements from this Live session.
 
-[Execution and troubleshooting](../tutorial/RUN_ALL.md) · [SQL review packet](../tutorial/SQL_REVIEW.md)''')
+[Execution and troubleshooting](../docs/RUN_ALL.md) · [SQL review packet](../docs/SQL_REVIEW.md)''')
     return dict(cells=cells,metadata={'kernelspec':{'display_name':'Python 3','language':'python','name':'python3'},'language_info':{'name':'python','version':'3.11'}},nbformat=4,nbformat_minor=5)
 
 

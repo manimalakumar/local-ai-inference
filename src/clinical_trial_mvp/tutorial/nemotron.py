@@ -200,7 +200,7 @@ def run(spec, checkpoint=None, *, execute=False, root=ROOT, prefix_supported=Fal
         for record in serving_records:
             sample = Sample(**{k: record[k] for k in Sample.__dataclass_fields__ if k in record})
             record.update(sql_score(final_answer(sample, reasoning=spec['reasoning']), by_id[record['case_id']], references[record['case_id']], settings))
-        reviews_path = root / 'tutorial/semantic_reviews.json'
+        reviews_path = root / 'experiment-tracker/tutorial/semantic_reviews.json'
         reviews = json.loads(reviews_path.read_text()).get('reviews', []) if reviews_path.exists() else []
         result['serving']['result_equivalent'] = sum(r['scores']['result_equivalence'] is True for r in serving_records)
         result['serving']['reference_scored'] = len(serving_records)

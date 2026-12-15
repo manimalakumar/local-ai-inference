@@ -37,11 +37,11 @@ def template(runtime, model):
                 prefix_supported=False, repeats=5, readiness_timeout_seconds=1800,
                 structured_outputs=model == 'qwen',
                 nim_image=None, nim_image_tag='nvcr.io/nim/nvidia/vllm-model-free-nim:2.1.5',
-                nim_profile_id=None, nim_profile_path=f'tutorial/nim_{model}.local.json')
+                nim_profile_id=None, nim_profile_path=f'docs/config/nim_{model}.local.json')
 
 
 def read_config(runtime, model, *, root=ROOT, mode=None):
-    path = Path(root) / f'tutorial/config/{runtime}-{model}.local.json'
+    path = Path(root) / f'docs/config/{runtime}-{model}.local.json'
     config = template(runtime, model)
     if path.exists():
         supplied = json.loads(path.read_text())
@@ -189,7 +189,7 @@ class Study:
                 base_revision, awq_revision = self._revisions(allow_download=False)
                 for revision in (base_revision, awq_revision):
                     if revision is not None and not re.fullmatch(r'[0-9a-f]{40}', revision):
-                        raise ValueError('Use exact 40-character checkpoint commit SHAs; see tutorial/RUN_ALL.md')
+                        raise ValueError('Use exact 40-character checkpoint commit SHAs; see docs/RUN_ALL.md')
             snapshots = [self.base]
             if self.runtime == 'vllm' and self.model == 'qwen':
                 snapshots.append(self.awq)
@@ -230,7 +230,7 @@ class Study:
                     '--entrypoint', 'nvidia-smi', image, '-L'], text=True, timeout=60)
                 selected = self.config['nim_profile_id'] or profile.get('profile_id')
                 if not selected and require_profile:
-                    raise ValueError('Choose nim_profile_id after discovery; see tutorial/NIM_MVP4.md')
+                    raise ValueError('Choose nim_profile_id after discovery; see docs/NIM_MVP4.md')
                 if selected and profile.get('runnable_profile_ids') and selected not in profile['runnable_profile_ids']:
                     raise ValueError('Selected NIM profile is not listed as runnable; repeat discovery for this GPU/image')
                 details.update(image=image, selected_profile=selected)

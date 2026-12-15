@@ -139,7 +139,7 @@ def import_notebook(path, runtime, root):
     path, root = Path(path), Path(root)
     results = extract_notebook_summaries(path, runtime)
     digest = results[0]['source']['original_sha256']
-    archive_relative = Path('tutorial/history/gpu') / f'{runtime}-{digest[:16]}.ipynb'
+    archive_relative = Path('experiment-tracker/tutorial/history/gpu') / f'{runtime}-{digest[:16]}.ipynb'
     archive = root / archive_relative
     notebook = json.loads(path.read_bytes())
     notebook.get('metadata', {}).pop('widgets', None)

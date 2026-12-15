@@ -21,7 +21,7 @@ def main(argv=None):
     parser.add_argument('--snapshot', type=Path, default=ROOT / 'models/qwen3-4b-frozen')
     parser.add_argument('--server-python', required=True, help='Python in your separate GPU environment')
     parser.add_argument('--download', action='store_true', help='Download the exact Qwen base revision')
-    parser.add_argument('--config', type=Path, default=ROOT / 'tutorial/config/local-serving.local.json')
+    parser.add_argument('--config', type=Path, default=ROOT / 'docs/config/local-serving.local.json')
     args = parser.parse_args(argv)
     if args.config.exists():
         parser.error('Configuration already exists; edit it or choose a new --config path')

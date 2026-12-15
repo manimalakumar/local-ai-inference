@@ -1,7 +1,7 @@
 # Cache and quantization methodology
 
 This guide holds the unique experimental methods behind chapter 01. Installation belongs in
-[docs/setup.md](../docs/setup.md), configuration/execution in [RUN_ALL.md](RUN_ALL.md), and observations in
+[docs/setup.md](setup.md), configuration/execution in [RUN_ALL.md](RUN_ALL.md), and observations in
 [RESULTS.md](RESULTS.md). It deliberately avoids another command-by-command launch transcript.
 
 ## Match the intervention to inference work
@@ -42,7 +42,7 @@ within cold/warm phases, before attributing E2E changes to computation. Generate
 rationale and token identities can change under quantization. Similar lengths reduce one
 simple explanation but do not make generated work identical or isolate kernel performance.
 
-The [recorded token audit](output_token_analysis.json) and
+The [recorded token audit](../experiment-tracker/tutorial/output_token_analysis.json) and
 [its interpretation](RESULTS.md#output-length-before-awq-attribution) use the same per-target
 cache-on records as the phase findings. The analysis is reproduced by
 `scripts/tutorial/analyze_output_tokens.py`; missing counts remain unavailable.

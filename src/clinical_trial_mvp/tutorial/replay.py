@@ -12,7 +12,7 @@ MANIFEST = 'experiment-tracker/mvp4/recorded_manifest.json'
 class RecordedStudy:
     def __init__(self, root):
         self.root = Path(root)
-        self.index = json.loads((self.root / 'tutorial/recorded_runs.json').read_text())
+        self.index = json.loads((self.root / 'experiment-tracker/tutorial/recorded_runs.json').read_text())
         self.hashes = json.loads((self.root / MANIFEST).read_text())['files_sha256']
 
     def read(self, path):

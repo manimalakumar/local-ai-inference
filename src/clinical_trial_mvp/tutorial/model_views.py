@@ -8,7 +8,7 @@ from clinical_trial_mvp.tutorial.harness import TutorialSession, load_configurat
 
 
 def model_profile(root, family):
-    profiles = json.loads((Path(root) / 'tutorial/model_experiments.json').read_text())
+    profiles = json.loads((Path(root) / 'docs/config/model_experiments.json').read_text())
     if family not in profiles:
         raise ValueError('Choose the qwen or nemotron MVP3 notebook')
     return profiles[family]

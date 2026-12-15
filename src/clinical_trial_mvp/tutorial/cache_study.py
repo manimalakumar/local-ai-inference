@@ -115,7 +115,7 @@ def measure_requests(spec, client, *, root, gpu_uuid=None, reset=None,
                 records.append(record)
     summaries = {}
     from clinical_trial_mvp.tutorial.harness import semantic_scores
-    review_path = root / "tutorial/semantic_reviews.json"
+    review_path = root / "experiment-tracker/tutorial/semantic_reviews.json"
     reviews = json.loads(review_path.read_text()).get("reviews", []) if review_path.exists() else []
     for phase in dict.fromkeys(r["phase"] for r in records):
         rows = [r for r in records if r["phase"] == phase]

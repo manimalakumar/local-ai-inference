@@ -236,7 +236,7 @@ for name, result in results.items():
 MVP1/MVP2 used Nemotron/Qwen GGUF on the Mac; MVP3 GPU serving moved to HF checkpoints.
 The separate ExecuTorch case used SmolLM2-135M exported to FP32 PTE on M4 Pro CPU, not
 this clinical SQL model or workload. Its saved portability measurement is documented in
-`tutorial/EXECUTORCH_MAC.md`; it does not provide a Nemotron/vLLM performance comparison.
+`docs/EXECUTORCH_MAC.md`; it does not provide a Nemotron/vLLM performance comparison.
 
 References: [NVIDIA model card](https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16),
 [vLLM hybrid model caveats](https://docs.vllm.ai/en/latest/usage/v1_guide/),

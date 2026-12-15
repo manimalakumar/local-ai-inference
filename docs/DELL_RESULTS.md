@@ -80,4 +80,4 @@ Each target uses the same shared schema prefix. Warm requests are primed with a 
 
 ## Reproduce and preserve
 
-Use [docs/setup.md](../docs/setup.md). The four clean notebooks never rebuild the archived executions. Rebuilder scripts touch only their four named reusable notebooks. The unchanged raw evidence remains under `experiment-tracker/mvp4`; future runs add unique files. Unit tests verify every archived hash.
+Use [docs/setup.md](setup.md). The four clean notebooks never rebuild the archived executions. Rebuilder scripts touch only their four named reusable notebooks. The unchanged raw evidence remains under `experiment-tracker/mvp4`; future runs add unique files. Unit tests verify every archived hash.

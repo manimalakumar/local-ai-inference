@@ -3,7 +3,7 @@
 **Recorded Dell measurements.** Four distinct clinical analytics questions on one 16 GiB
 Quadro RTX 5000. Five serving repeats per question/condition give 20 requests, not 20
 independent questions. These observations motivate decisions; they are not universal rankings.
-All sources are [explicitly indexed](recorded_runs.json) and checked against the preserved
+All sources are [explicitly indexed](../experiment-tracker/tutorial/recorded_runs.json) and checked against the preserved
 [checksum manifest](../experiment-tracker/mvp4/recorded_manifest.json).
 
 ## Prefix reuse: prefill is only part of response time
@@ -57,7 +57,7 @@ kernels or identical computation. SQL/rationale text and token identities differ
 also vary by case. Direct reference-result matches are 10/20 for FP16 and 15/20 for AWQ in
 each phase, with semantic review pending.
 
-Inspect [per-case and phase statistics](output_token_analysis.json), including token ranges,
+Inspect [per-case and phase statistics](../experiment-tracker/tutorial/output_token_analysis.json), including token ranges,
 before making a mechanism claim. [The analysis script](../scripts/tutorial/analyze_output_tokens.py)
 reproduces them from checksum-verified sources. Decode rate here is the client estimate from
 usage and E2E-minus-TTFT, not server/kernel profiling. Do not subtract unrelated medians as

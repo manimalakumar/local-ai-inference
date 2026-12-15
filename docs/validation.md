@@ -27,7 +27,7 @@ full test/CI status is available in [GitHub Actions](https://github.com/manimala
 
 README/SETUP now launch the CPU exploration route explicitly with
 `LOCAL_AI_LAB_MODE=replay`; the inference route unsets that override and retains
-Live defaults. The [validation table](../tutorial/VALIDATION_STATUS.md) separates
+Live defaults. The [validation table](VALIDATION_STATUS.md) separates
 completed Dell automation, original manual measurements and compatibility probes.
 The November 10–11 artifacts establish automated completed runs for 01–03, but do
 not record the tested source SHA or independent post-cleanup GPU state. Notebook
@@ -47,7 +47,7 @@ Schema-context and local-serving results now render as Markdown tables rather
 than nested JSON. Measurements are unchanged. The worked answer now comes from
 the actual `eval_001` Nemotron Q4_K_M/llama.cpp record found in MVP3, replacing
 the vLLM answer previously displayed in this chapter. Its source JSONL and manifest
-were copied byte-for-byte into `baseline/mvp1/experiment-tracker/local-answer-example/`.
+were copied byte-for-byte into `experiment-tracker/baseline/mvp1/experiment-tracker/local-answer-example/`.
 The JSONL SHA-256, GGUF artifact identity and matching database fingerprint are
 checked before loading. The displayed aggregate answer contains 44/48/40/38
 subjects and retains the original execution/reference-result scores. No new
@@ -78,7 +78,7 @@ llama.cpp/Ollama sections stay visibly unselected unless endpoints are supplied.
 The caller starts/stops its server; startup is outside request timing. Frozen data
 and retrieval remain unchanged, so “from scratch” means new inference on fixed inputs.
 
-Settings live in `tutorial/config/local-serving.local.json`, with a committed
+Settings live in `docs/config/local-serving.local.json`, with a committed
 example and Replay/Live instructions in docs/setup.md. Live rows and failures are
 saved under session-specific `experiment-tracker/tutorial/foundation/` paths.
 The shared benchmark's optional `include_policy_cases` flag lets this baseline
@@ -254,7 +254,7 @@ The Python used was `/tmp/local-ai-inference-clean-20261109/.venv/bin/python`; t
 an existing environment, not a new clean install. Review coverage remains **0/61**; no
 human judgment was invented. **No final clean clone, full-suite run, Replay/Plan kernel run,
 new hosted CI or GPU experiment was performed for this revision.** These remain scoped final
-checks. See the [current rubric and explicit gaps](../tutorial/PUBLICATION.md#current-iterative-review--november-9-2026).
+checks. See the [current rubric and explicit gaps](PUBLICATION.md#current-iterative-review--november-9-2026).
 
 ## November 9, 2026 — private commit, hosted CI and fresh remote clone
 
@@ -272,7 +272,7 @@ From that clean directory, the README environment/install path was exercised:
 
 ```bash
 python3.11 -m venv .venv
-.venv/bin/python -m pip install -r requirements/notebook.txt -c constraints/cpu-notebook-py311.txt
+.venv/bin/python -m pip install -r requirements/notebook.txt -c requirements/constraints/cpu-notebook-py311.txt
 .venv/bin/python scripts/tutorial/validate_notebooks.py --mode replay
 .venv/bin/python scripts/tutorial/validate_notebooks.py --mode plan
 .venv/bin/python -m pip check
@@ -338,7 +338,7 @@ are local and unpushed. License work is deferred at the user's request.
 The full suite passes **195 tests in 41.30 seconds** in a freshly installed, isolated
 Python **3.11.15** CPU notebook environment on macOS arm64. All **141 installed packages**
 pass the dependency compatibility check. Exact pins are in
-`constraints/cpu-notebook-py311.txt`; installed metadata is in `experiment-tracker/environments/CPU_NOTEBOOK_ENVIRONMENT.json`.
+`requirements/constraints/cpu-notebook-py311.txt`; installed metadata is in `experiment-tracker/environments/CPU_NOTEBOOK_ENVIRONMENT.json`.
 GPU engine/Torch/CUDA packages are separate and were not installed or launched for this work.
 
 All four numbered learner notebooks passed **nbformat schema validation, local source/link
@@ -386,7 +386,7 @@ suite. The notebook requirements include nbformat for users installing the docum
 
 The new automation and UUID fix still require a **fresh Dell GPU run**. Historical native
 GPU memory stays unavailable. Actual saved Qwen NIM unconstrained/constrained runs differ
-in schema enforcement; backend thinking parity remains unverified. See [the findings](../tutorial/DELL_RESULTS.md).
+in schema enforcement; backend thinking parity remains unverified. See [the findings](DELL_RESULTS.md).
 
 The earlier validation entries below describe their respective historical source versions.
 
@@ -401,7 +401,7 @@ Validated behavior includes:
 
 - Every default code cell in both notebooks executes offline without GPU imports.
 - Notebook contents match their reproducible builders; Qwen is preserved byte-for-byte
-  against the inherited source hash recorded in `baseline/SOURCE_LINEAGE.json`.
+  against the inherited source hash recorded in `experiment-tracker/baseline/SOURCE_LINEAGE.json`.
 - Real read-only DuckDB scoring checks generated SQL against the included synthetic data.
 - Cold/warm phases verify reset ordering, shared schema, distinct-question priming,
   separate timing/memory summaries, and failure handling for unconfirmed resets.

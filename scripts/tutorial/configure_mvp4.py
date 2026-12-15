@@ -15,7 +15,7 @@ def main(argv=None):
     parser.add_argument('--model', choices=['qwen', 'nemotron'], required=True)
     parser.add_argument('--discover', action='store_true', help='Run NIM discovery on the Linux GPU host without starting a server')
     args = parser.parse_args(argv)
-    path = ROOT / f'tutorial/config/{args.runtime}-{args.model}.local.json'
+    path = ROOT / f'docs/config/{args.runtime}-{args.model}.local.json'
     path.parent.mkdir(parents=True, exist_ok=True)
     if not path.exists():
         with path.open('x') as stream:
